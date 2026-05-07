@@ -1,0 +1,2 @@
+run_index,error,task,train_mode,injection_mode,boundary_mode,conv_kernel_size,input_scaling,decision_delay,leak_rate,ridge_lambda,kernel_init.type,kernel_init.target_rho,kernel_init.delay_slope,kernel_init.random_phase_scale,ser,nmse_var,final_loss,init_kernel_l2,final_kernel_l2,loss_len,run_dir
+0,index 33010 is out of bounds for axis 0 with size 33010,,,,,,,,,,,,,,,,,,,,IQ_RCNN\IQ_results_unified\search_20260203_170847\run_0000

@@ -1,0 +1,15 @@
+{
+  "criterion": "max_rank2_eff",
+  "best_metrics": {
+    "rank2_eff": 11.033768653869629,
+    "rank_state_eff": 10.23870849609375,
+    "mc_total": 0.007207751274108887,
+    "ser": 0.7483899955069642,
+    "kernel_sigma_max_toeplitz": 0.9200000762939453,
+    "rank_state_eff_post_pd": 10.23870849609375,
+    "mc_total_post_pd": 0.007207751274108887,
+    "rank_state_eff_pre_pd_iq": 14.186199188232422,
+    "mc_total_pre_pd_iq": 19.99596643447876,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260116_152801\\run_0005"
+  }
+}

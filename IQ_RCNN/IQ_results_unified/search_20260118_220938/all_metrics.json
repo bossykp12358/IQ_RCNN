@@ -1,0 +1,46 @@
+[
+  {
+    "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10001,) + inhomogeneous part.",
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_220938\\run_0000"
+  },
+  {
+    "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10001,) + inhomogeneous part.",
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_220938\\run_0001"
+  },
+  {
+    "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10001,) + inhomogeneous part.",
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_220938\\run_0002"
+  },
+  {
+    "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10001,) + inhomogeneous part.",
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_220938\\run_0003"
+  },
+  {
+    "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10001,) + inhomogeneous part.",
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_220938\\run_0004"
+  },
+  {
+    "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10001,) + inhomogeneous part.",
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_220938\\run_0005"
+  },
+  {
+    "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10001,) + inhomogeneous part.",
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_220938\\run_0006"
+  },
+  {
+    "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10001,) + inhomogeneous part.",
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_220938\\run_0007"
+  },
+  {
+    "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10001,) + inhomogeneous part.",
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_220938\\run_0008"
+  },
+  {
+    "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10001,) + inhomogeneous part.",
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_220938\\run_0009"
+  },
+  {
+    "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10001,) + inhomogeneous part.",
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_220938\\run_0010"
+  }
+]

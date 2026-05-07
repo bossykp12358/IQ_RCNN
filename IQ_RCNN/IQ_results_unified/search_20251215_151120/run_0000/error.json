@@ -1,0 +1,4 @@
+{
+  "error": "one of the variables needed for gradient computation has been modified by an inplace operation: [CPUComplexFloatType [1024]], which is output 0 of struct torch::autograd::CopySlices, is at version 24; expected version 22 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True).",
+  "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20251215_151120\\run_0000"
+}

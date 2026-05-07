@@ -1,0 +1,12 @@
+run_index,error,task,train_mode,injection_mode,boundary_mode,conv_kernel_size,input_scaling,decision_delay,leak_rate,ridge_lambda,kernel_init.type,kernel_init.target_rho,kernel_init.delay_slope,kernel_init.random_phase_scale,ser,nmse_var,final_loss,init_kernel_l2,final_kernel_l2,loss_len,run_dir
+0,,pam4,ridge,pm_nonlinear,linear,7,0.05,2,0.9,1e-05,svd_toeplitz,0.96,-3,0.0,0.07986406117247238,,,0.959999680519104,0.959999680519104,0,IQ_RCNN\IQ_results_unified\search_20260121_163854\run_0000
+1,,pam4,ridge,pm_nonlinear,linear,7,0.05,2,0.9,1e-05,svd_toeplitz,0.96,-2,0.0,0.041631265930331354,,,0.9599997997283936,0.9599997997283936,0,IQ_RCNN\IQ_results_unified\search_20260121_163854\run_0001
+2,,pam4,ridge,pm_nonlinear,linear,7,0.05,2,0.9,1e-05,svd_toeplitz,0.96,-1,0.0,0.0076465590484282074,,,0.9599997997283936,0.9599997997283936,0,IQ_RCNN\IQ_results_unified\search_20260121_163854\run_0002
+3,,pam4,ridge,pm_nonlinear,linear,7,0.05,2,0.9,1e-05,svd_toeplitz,0.96,-0.5,0.0,0.08326253186066271,,,0.8198116421699524,0.8198116421699524,0,IQ_RCNN\IQ_results_unified\search_20260121_163854\run_0003
+4,,pam4,ridge,pm_nonlinear,linear,7,0.05,2,0.9,1e-05,svd_toeplitz,0.96,-0.25,0.0,0.3525913338997451,,,0.8943178653717041,0.8943178653717041,0,IQ_RCNN\IQ_results_unified\search_20260121_163854\run_0004
+5,,pam4,ridge,pm_nonlinear,linear,7,0.05,2,0.9,1e-05,svd_toeplitz,0.96,0,0.0,0.745964316057774,,,0.9599999785423279,0.9599999785423279,0,IQ_RCNN\IQ_results_unified\search_20260121_163854\run_0005
+6,,pam4,ridge,pm_nonlinear,linear,7,0.05,2,0.9,1e-05,svd_toeplitz,0.96,0.25,0.0,0.3288020390824129,,,0.894317626953125,0.894317626953125,0,IQ_RCNN\IQ_results_unified\search_20260121_163854\run_0006
+7,,pam4,ridge,pm_nonlinear,linear,7,0.05,2,0.9,1e-05,svd_toeplitz,0.96,0.5,0.0,0.07391673746813934,,,0.8198116421699524,0.8198116421699524,0,IQ_RCNN\IQ_results_unified\search_20260121_163854\run_0007
+8,,pam4,ridge,pm_nonlinear,linear,7,0.05,2,0.9,1e-05,svd_toeplitz,0.96,1,0.0,0.0033984706881903144,,,0.9599997997283936,0.9599997997283936,0,IQ_RCNN\IQ_results_unified\search_20260121_163854\run_0008
+9,,pam4,ridge,pm_nonlinear,linear,7,0.05,2,0.9,1e-05,svd_toeplitz,0.96,2,0.0,0.044180118946474084,,,0.9599998593330383,0.9599998593330383,0,IQ_RCNN\IQ_results_unified\search_20260121_163854\run_0009
+10,,pam4,ridge,pm_nonlinear,linear,7,0.05,2,0.9,1e-05,svd_toeplitz,0.96,3,0.0,0.21325403568394222,,,0.9599998593330383,0.9599998593330383,0,IQ_RCNN\IQ_results_unified\search_20260121_163854\run_0010

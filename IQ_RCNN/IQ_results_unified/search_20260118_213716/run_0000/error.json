@@ -1,0 +1,4 @@
+{
+  "error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (10002,) + inhomogeneous part.",
+  "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_213716\\run_0000"
+}

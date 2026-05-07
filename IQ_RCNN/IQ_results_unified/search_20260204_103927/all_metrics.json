@@ -1,0 +1,19 @@
+[
+  {
+    "task": "mackey_glass",
+    "train_mode": "ridge",
+    "nmse_var": 0.00010870072737381274,
+    "rank_state_eff_impulse_post_pd": 2.383300304412842,
+    "rank2_eff": 2.735084056854248,
+    "rank_state_eff": 2.8771767616271973,
+    "mc_total": 0.002801656723022461,
+    "rank_state_eff_pre_pd_iq": 3.734595775604248,
+    "mc_total_pre_pd_iq": 5.929474413394928,
+    "rank_state_eff_task_post_pd": 1.3395447731018066,
+    "final_kernel_l2": 0.6124220490455627,
+    "init_kernel_l2": 0.6124220490455627,
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260204_103927\\run_0000",
+    "loss_len": 0,
+    "final_loss": null
+  }
+]

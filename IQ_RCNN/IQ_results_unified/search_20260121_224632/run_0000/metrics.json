@@ -1,0 +1,14 @@
+{
+  "task": "pam4",
+  "train_mode": "ridge",
+  "ser": 0.002548853016142736,
+  "rank_state_eff_impulse_post_pd": 1.9464151859283447,
+  "rank2_eff": 3.6963253021240234,
+  "rank_state_eff": 2.210939407348633,
+  "mc_total": 0.0031296610832214355,
+  "rank_state_eff_pre_pd_iq": 3.484851360321045,
+  "mc_total_pre_pd_iq": 6.66106915473938,
+  "rank_state_eff_task_post_pd": 1.1608728170394897,
+  "final_kernel_l2": 0.9561716318130493,
+  "init_kernel_l2": 0.959999680519104
+}

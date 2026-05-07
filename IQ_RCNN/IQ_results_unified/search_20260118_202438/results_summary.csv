@@ -1,0 +1,5 @@
+run_index,error,task,train_mode,injection_mode,boundary_mode,conv_kernel_size,input_scaling,decision_delay,leak_rate,ridge_lambda,kernel_init.type,kernel_init.target_rho,kernel_init.delay_slope,kernel_init.random_phase_scale,ser,nmse_var,final_loss,init_kernel_l2,final_kernel_l2,loss_len,run_dir
+0,,pam4,ridge,pm_nonlinear,linear,13,0.05,2,1,1e-05,svd_toeplitz,0.96,-2,0.05,0.0012828736369467607,,0.0716322809457779,0.957525372505188,1.04490327835083,40,IQ_RCNN\IQ_results_unified\search_20260118_202438\run_0000
+1,,pam4,ridge,pm_nonlinear,linear,13,0.1,2,1,1e-05,svd_toeplitz,0.96,-2,0.05,0.0010690613641223007,,0.07300038635730743,0.957525372505188,0.9794114828109741,40,IQ_RCNN\IQ_results_unified\search_20260118_202438\run_0001
+2,,pam4,ridge,pm_nonlinear,linear,13,0.2,2,1,1e-05,svd_toeplitz,0.96,-2,0.05,0.0008552490912978405,,0.06742889434099197,0.957525372505188,0.9644460082054138,40,IQ_RCNN\IQ_results_unified\search_20260118_202438\run_0002
+3,,pam4,ridge,pm_nonlinear,linear,13,0.3,2,1,1e-05,svd_toeplitz,0.96,-2,0.05,0.0008552490912978405,,0.06839177012443542,0.957525372505188,0.9396926760673523,40,IQ_RCNN\IQ_results_unified\search_20260118_202438\run_0003

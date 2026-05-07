@@ -1,0 +1,15 @@
+{
+  "N_virtual_neurons": 128,
+  "conv_kernel_size": 3,
+  "input_scaling": 1,
+  "decision_delay": 1,
+  "leak_rate": 0.8,
+  "ridge_lambda": 1e-06,
+  "kernel_init.type": "random",
+  "kernel_init.delay_slope": -2,
+  "boundary_mode": "linear",
+  "injection_mode": "intensity_pm_mask",
+  "input_pm_mask_index": 3,
+  "laser_phase_noise_enable": false,
+  "repeat_idx": 3
+}

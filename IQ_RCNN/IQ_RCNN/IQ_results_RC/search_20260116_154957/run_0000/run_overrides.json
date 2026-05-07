@@ -1,0 +1,5 @@
+{
+  "kernel_init.delay_slope": 0.0,
+  "kernel_init.target_rho": 0.92,
+  "kernel_init.random_phase_scale": 0.0
+}

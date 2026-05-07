@@ -1,0 +1,10 @@
+{
+  "criterion": "max_rank2_eff",
+  "best_metrics": {
+    "rank2_eff": 0.0,
+    "rank_state_eff": 0.0,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260115_160852\\run_0000"
+  }
+}

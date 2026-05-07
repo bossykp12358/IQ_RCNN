@@ -1,0 +1,821 @@
+[
+  {
+    "rank2_eff": 1.0,
+    "rank_state_eff": 1.0,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0000"
+  },
+  {
+    "rank2_eff": 1.0000226497650146,
+    "rank_state_eff": 1.0000460147857666,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200038909912109,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0001"
+  },
+  {
+    "rank2_eff": 1.000169038772583,
+    "rank_state_eff": 1.0002787113189697,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0002"
+  },
+  {
+    "rank2_eff": 1.0000007152557373,
+    "rank_state_eff": 1.0,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0003"
+  },
+  {
+    "rank2_eff": 1.000027060508728,
+    "rank_state_eff": 1.000067949295044,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600040912628174,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0004"
+  },
+  {
+    "rank2_eff": 1.0002065896987915,
+    "rank_state_eff": 1.0005276203155518,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600000381469727,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0005"
+  },
+  {
+    "rank2_eff": 1.0,
+    "rank_state_eff": 1.0000011920928955,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000190734863,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0006"
+  },
+  {
+    "rank2_eff": 1.0000295639038086,
+    "rank_state_eff": 1.0001215934753418,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800041317939758,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0007"
+  },
+  {
+    "rank2_eff": 1.0002264976501465,
+    "rank_state_eff": 1.0008296966552734,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000190734863,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0008"
+  },
+  {
+    "rank2_eff": 3.401974678039551,
+    "rank_state_eff": 3.6553049087524414,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200001358985901,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0009"
+  },
+  {
+    "rank2_eff": 3.403484582901001,
+    "rank_state_eff": 3.655449151992798,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9199999570846558,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0010"
+  },
+  {
+    "rank2_eff": 3.4083733558654785,
+    "rank_state_eff": 3.6559081077575684,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0011"
+  },
+  {
+    "rank2_eff": 3.732499837875366,
+    "rank_state_eff": 4.459210395812988,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600000977516174,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0012"
+  },
+  {
+    "rank2_eff": 3.7344977855682373,
+    "rank_state_eff": 4.4588212966918945,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0013"
+  },
+  {
+    "rank2_eff": 3.7409756183624268,
+    "rank_state_eff": 4.458207130432129,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0014"
+  },
+  {
+    "rank2_eff": 3.9032750129699707,
+    "rank_state_eff": 5.0634636878967285,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800001382827759,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0015"
+  },
+  {
+    "rank2_eff": 3.9055635929107666,
+    "rank_state_eff": 5.06254768371582,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799999594688416,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0016"
+  },
+  {
+    "rank2_eff": 3.912961483001709,
+    "rank_state_eff": 5.060845851898193,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000190734863,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0017"
+  },
+  {
+    "rank2_eff": 4.9261980056762695,
+    "rank_state_eff": 4.6941399574279785,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0018"
+  },
+  {
+    "rank2_eff": 4.926182270050049,
+    "rank_state_eff": 4.693968772888184,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9199998378753662,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0019"
+  },
+  {
+    "rank2_eff": 4.925989151000977,
+    "rank_state_eff": 4.69315242767334,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0020"
+  },
+  {
+    "rank2_eff": 5.517873287200928,
+    "rank_state_eff": 5.491771697998047,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600000381469727,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0021"
+  },
+  {
+    "rank2_eff": 5.517902374267578,
+    "rank_state_eff": 5.4913740158081055,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999189376831,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0022"
+  },
+  {
+    "rank2_eff": 5.51776123046875,
+    "rank_state_eff": 5.489771366119385,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0023"
+  },
+  {
+    "rank2_eff": 5.848313331604004,
+    "rank_state_eff": 6.052859306335449,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000786781311,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0024"
+  },
+  {
+    "rank2_eff": 5.848386764526367,
+    "rank_state_eff": 6.052228927612305,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.979999840259552,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0025"
+  },
+  {
+    "rank2_eff": 5.848325252532959,
+    "rank_state_eff": 6.049861431121826,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799999594688416,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0026"
+  },
+  {
+    "rank2_eff": 5.944231986999512,
+    "rank_state_eff": 5.88417911529541,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.919999897480011,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0027"
+  },
+  {
+    "rank2_eff": 5.942608833312988,
+    "rank_state_eff": 5.883132457733154,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9199997782707214,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0028"
+  },
+  {
+    "rank2_eff": 5.938230991363525,
+    "rank_state_eff": 5.879431247711182,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9199999570846558,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0029"
+  },
+  {
+    "rank2_eff": 6.790060043334961,
+    "rank_state_eff": 7.1437835693359375,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0030"
+  },
+  {
+    "rank2_eff": 6.788063049316406,
+    "rank_state_eff": 7.142304420471191,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599997401237488,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0031"
+  },
+  {
+    "rank2_eff": 6.78271484375,
+    "rank_state_eff": 7.13665246963501,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0032"
+  },
+  {
+    "rank2_eff": 7.252350330352783,
+    "rank_state_eff": 8.05339241027832,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799999594688416,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0033"
+  },
+  {
+    "rank2_eff": 7.250152111053467,
+    "rank_state_eff": 8.051430702209473,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799997806549072,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0034"
+  },
+  {
+    "rank2_eff": 7.244311332702637,
+    "rank_state_eff": 8.043807029724121,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799998998641968,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0035"
+  },
+  {
+    "rank2_eff": 7.762496471405029,
+    "rank_state_eff": 8.4242582321167,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9199996590614319,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0036"
+  },
+  {
+    "rank2_eff": 7.755156517028809,
+    "rank_state_eff": 8.410074234008789,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0037"
+  },
+  {
+    "rank2_eff": 7.740782737731934,
+    "rank_state_eff": 8.381919860839844,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.919999897480011,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0038"
+  },
+  {
+    "rank2_eff": 8.789773941040039,
+    "rank_state_eff": 11.914074897766113,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.959999680519104,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0039"
+  },
+  {
+    "rank2_eff": 8.783086776733398,
+    "rank_state_eff": 11.886839866638184,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600000381469727,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0040"
+  },
+  {
+    "rank2_eff": 8.770214080810547,
+    "rank_state_eff": 11.832937240600586,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999189376831,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0041"
+  },
+  {
+    "rank2_eff": 9.229209899902344,
+    "rank_state_eff": 14.66867446899414,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799996614456177,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0042"
+  },
+  {
+    "rank2_eff": 9.22346019744873,
+    "rank_state_eff": 14.6310396194458,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000786781311,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0043"
+  },
+  {
+    "rank2_eff": 9.21256160736084,
+    "rank_state_eff": 14.556604385375977,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799998998641968,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0044"
+  },
+  {
+    "rank2_eff": 9.614102363586426,
+    "rank_state_eff": 10.238710403442383,
+    "mc_total": 0.007207751274108887,
+    "kernel_sigma_max_toeplitz": 0.9200000762939453,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0045"
+  },
+  {
+    "rank2_eff": 9.619343757629395,
+    "rank_state_eff": 10.248376846313477,
+    "mc_total": 0.007454097270965576,
+    "kernel_sigma_max_toeplitz": 0.9200000762939453,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0046"
+  },
+  {
+    "rank2_eff": 9.62896728515625,
+    "rank_state_eff": 10.265727996826172,
+    "mc_total": 0.007907330989837646,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0047"
+  },
+  {
+    "rank2_eff": 11.118647575378418,
+    "rank_state_eff": 13.510391235351562,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600000977516174,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0048"
+  },
+  {
+    "rank2_eff": 11.124224662780762,
+    "rank_state_eff": 13.524484634399414,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600000381469727,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0049"
+  },
+  {
+    "rank2_eff": 11.134485244750977,
+    "rank_state_eff": 13.549304008483887,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600000381469727,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0050"
+  },
+  {
+    "rank2_eff": 11.878474235534668,
+    "rank_state_eff": 15.813654899597168,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000786781311,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0051"
+  },
+  {
+    "rank2_eff": 11.884032249450684,
+    "rank_state_eff": 15.830275535583496,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000190734863,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0052"
+  },
+  {
+    "rank2_eff": 11.894292831420898,
+    "rank_state_eff": 15.859189987182617,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000190734863,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0053"
+  },
+  {
+    "rank2_eff": 9.632537841796875,
+    "rank_state_eff": 9.880831718444824,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9199999570846558,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0054"
+  },
+  {
+    "rank2_eff": 9.628928184509277,
+    "rank_state_eff": 9.875560760498047,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.919999897480011,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0055"
+  },
+  {
+    "rank2_eff": 9.619568824768066,
+    "rank_state_eff": 9.861441612243652,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0056"
+  },
+  {
+    "rank2_eff": 11.110542297363281,
+    "rank_state_eff": 12.30844783782959,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0057"
+  },
+  {
+    "rank2_eff": 11.106490135192871,
+    "rank_state_eff": 12.30018424987793,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599998593330383,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0058"
+  },
+  {
+    "rank2_eff": 11.095839500427246,
+    "rank_state_eff": 12.278124809265137,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0059"
+  },
+  {
+    "rank2_eff": 11.898408889770508,
+    "rank_state_eff": 13.920352935791016,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799999594688416,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0060"
+  },
+  {
+    "rank2_eff": 11.894256591796875,
+    "rank_state_eff": 13.909812927246094,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.979999840259552,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0061"
+  },
+  {
+    "rank2_eff": 11.883247375488281,
+    "rank_state_eff": 13.881851196289062,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799999594688416,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0062"
+  },
+  {
+    "rank2_eff": 8.532958984375,
+    "rank_state_eff": 8.477951049804688,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0063"
+  },
+  {
+    "rank2_eff": 8.531609535217285,
+    "rank_state_eff": 8.476950645446777,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000762939453,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0064"
+  },
+  {
+    "rank2_eff": 8.528815269470215,
+    "rank_state_eff": 8.474223136901855,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9199999570846558,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0065"
+  },
+  {
+    "rank2_eff": 9.916929244995117,
+    "rank_state_eff": 10.467802047729492,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600000381469727,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0066"
+  },
+  {
+    "rank2_eff": 9.9152250289917,
+    "rank_state_eff": 10.465803146362305,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600000977516174,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0067"
+  },
+  {
+    "rank2_eff": 9.911620140075684,
+    "rank_state_eff": 10.460733413696289,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999189376831,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0068"
+  },
+  {
+    "rank2_eff": 10.663360595703125,
+    "rank_state_eff": 11.750516891479492,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799999594688416,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0069"
+  },
+  {
+    "rank2_eff": 10.661487579345703,
+    "rank_state_eff": 11.747715950012207,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000190734863,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0070"
+  },
+  {
+    "rank2_eff": 10.657530784606934,
+    "rank_state_eff": 11.740791320800781,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799998998641968,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0071"
+  },
+  {
+    "rank2_eff": 7.762496471405029,
+    "rank_state_eff": 7.818668365478516,
+    "mc_total": 0.010857224464416504,
+    "kernel_sigma_max_toeplitz": 0.9199997186660767,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0072"
+  },
+  {
+    "rank2_eff": 7.749197483062744,
+    "rank_state_eff": 7.797821998596191,
+    "mc_total": 0.010902583599090576,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0073"
+  },
+  {
+    "rank2_eff": 7.723278999328613,
+    "rank_state_eff": 7.757471561431885,
+    "mc_total": 0.0109824538230896,
+    "kernel_sigma_max_toeplitz": 0.9199999570846558,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0074"
+  },
+  {
+    "rank2_eff": 8.789775848388672,
+    "rank_state_eff": 9.727532386779785,
+    "mc_total": 0.010817348957061768,
+    "kernel_sigma_max_toeplitz": 0.9599997401237488,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0075"
+  },
+  {
+    "rank2_eff": 8.7776460647583,
+    "rank_state_eff": 9.702457427978516,
+    "mc_total": 0.010861396789550781,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0076"
+  },
+  {
+    "rank2_eff": 8.754301071166992,
+    "rank_state_eff": 9.654681205749512,
+    "mc_total": 0.010937094688415527,
+    "kernel_sigma_max_toeplitz": 0.9599999189376831,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0077"
+  },
+  {
+    "rank2_eff": 9.229209899902344,
+    "rank_state_eff": 10.734436988830566,
+    "mc_total": 0.010814428329467773,
+    "kernel_sigma_max_toeplitz": 0.9799997210502625,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0078"
+  },
+  {
+    "rank2_eff": 9.218746185302734,
+    "rank_state_eff": 10.709760665893555,
+    "mc_total": 0.010858416557312012,
+    "kernel_sigma_max_toeplitz": 0.9800000190734863,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0079"
+  },
+  {
+    "rank2_eff": 9.19885540008545,
+    "rank_state_eff": 10.663518905639648,
+    "mc_total": 0.010933160781860352,
+    "kernel_sigma_max_toeplitz": 0.9799999594688416,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0080"
+  },
+  {
+    "rank2_eff": 10.086645126342773,
+    "rank_state_eff": 9.815422058105469,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9199999570846558,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0081"
+  },
+  {
+    "rank2_eff": 10.084808349609375,
+    "rank_state_eff": 9.812525749206543,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0082"
+  },
+  {
+    "rank2_eff": 10.079793930053711,
+    "rank_state_eff": 9.804523468017578,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.919999897480011,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0083"
+  },
+  {
+    "rank2_eff": 11.934029579162598,
+    "rank_state_eff": 12.229218482971191,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0084"
+  },
+  {
+    "rank2_eff": 11.931941032409668,
+    "rank_state_eff": 12.225306510925293,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600000381469727,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0085"
+  },
+  {
+    "rank2_eff": 11.926276206970215,
+    "rank_state_eff": 12.2145357131958,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0086"
+  },
+  {
+    "rank2_eff": 12.921520233154297,
+    "rank_state_eff": 13.690153121948242,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799998998641968,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0087"
+  },
+  {
+    "rank2_eff": 12.919351577758789,
+    "rank_state_eff": 13.685648918151855,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000786781311,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0088"
+  },
+  {
+    "rank2_eff": 12.913549423217773,
+    "rank_state_eff": 13.67329216003418,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799998998641968,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0089"
+  },
+  {
+    "rank2_eff": 9.500271797180176,
+    "rank_state_eff": 9.213793754577637,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9199999570846558,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0090"
+  },
+  {
+    "rank2_eff": 9.501288414001465,
+    "rank_state_eff": 9.213549613952637,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0091"
+  },
+  {
+    "rank2_eff": 9.503243446350098,
+    "rank_state_eff": 9.211880683898926,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200001358985901,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0092"
+  },
+  {
+    "rank2_eff": 11.097217559814453,
+    "rank_state_eff": 11.101311683654785,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999189376831,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0093"
+  },
+  {
+    "rank2_eff": 11.09899616241455,
+    "rank_state_eff": 11.101374626159668,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0094"
+  },
+  {
+    "rank2_eff": 11.1024808883667,
+    "rank_state_eff": 11.099967002868652,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600001573562622,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0095"
+  },
+  {
+    "rank2_eff": 11.960922241210938,
+    "rank_state_eff": 12.200940132141113,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9799999594688416,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0096"
+  },
+  {
+    "rank2_eff": 11.9631929397583,
+    "rank_state_eff": 12.201231002807617,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000190734863,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0097"
+  },
+  {
+    "rank2_eff": 11.967731475830078,
+    "rank_state_eff": 12.200078964233398,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800001978874207,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0098"
+  },
+  {
+    "rank2_eff": 8.783720016479492,
+    "rank_state_eff": 8.411981582641602,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0099"
+  },
+  {
+    "rank2_eff": 8.781384468078613,
+    "rank_state_eff": 8.408761024475098,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9199998378753662,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0100"
+  },
+  {
+    "rank2_eff": 8.7749662399292,
+    "rank_state_eff": 8.397473335266113,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9200000762939453,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0101"
+  },
+  {
+    "rank2_eff": 10.223406791687012,
+    "rank_state_eff": 9.96279525756836,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600000977516174,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0102"
+  },
+  {
+    "rank2_eff": 10.22152042388916,
+    "rank_state_eff": 9.960206985473633,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9599998593330383,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0103"
+  },
+  {
+    "rank2_eff": 10.215968132019043,
+    "rank_state_eff": 9.949552536010742,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9600001573562622,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0104"
+  },
+  {
+    "rank2_eff": 10.958840370178223,
+    "rank_state_eff": 10.786763191223145,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000190734863,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0105"
+  },
+  {
+    "rank2_eff": 10.95742416381836,
+    "rank_state_eff": 10.784927368164062,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.979999840259552,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0106"
+  },
+  {
+    "rank2_eff": 10.953069686889648,
+    "rank_state_eff": 10.775681495666504,
+    "mc_total": 0.0,
+    "kernel_sigma_max_toeplitz": 0.9800000786781311,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0107"
+  },
+  {
+    "rank2_eff": 7.762496471405029,
+    "rank_state_eff": 6.696163654327393,
+    "mc_total": 0.04000729322433472,
+    "kernel_sigma_max_toeplitz": 0.9199997782707214,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0108"
+  },
+  {
+    "rank2_eff": 7.746337890625,
+    "rank_state_eff": 6.682117462158203,
+    "mc_total": 0.040015995502471924,
+    "kernel_sigma_max_toeplitz": 0.9200000166893005,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0109"
+  },
+  {
+    "rank2_eff": 7.715720176696777,
+    "rank_state_eff": 6.655340194702148,
+    "mc_total": 0.04001837968826294,
+    "kernel_sigma_max_toeplitz": 0.9200000762939453,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0110"
+  },
+  {
+    "rank2_eff": 8.789772033691406,
+    "rank_state_eff": 7.609739780426025,
+    "mc_total": 0.04000389575958252,
+    "kernel_sigma_max_toeplitz": 0.9599997997283936,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0111"
+  },
+  {
+    "rank2_eff": 8.775118827819824,
+    "rank_state_eff": 7.59664249420166,
+    "mc_total": 0.04000961780548096,
+    "kernel_sigma_max_toeplitz": 0.9599999785423279,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0112"
+  },
+  {
+    "rank2_eff": 8.748071670532227,
+    "rank_state_eff": 7.572402477264404,
+    "mc_total": 0.04000967741012573,
+    "kernel_sigma_max_toeplitz": 0.9600000977516174,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0113"
+  },
+  {
+    "rank2_eff": 9.229214668273926,
+    "rank_state_eff": 8.009918212890625,
+    "mc_total": 0.040003299713134766,
+    "kernel_sigma_max_toeplitz": 0.9799997806549072,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0114"
+  },
+  {
+    "rank2_eff": 9.216629981994629,
+    "rank_state_eff": 7.998546600341797,
+    "mc_total": 0.040007948875427246,
+    "kernel_sigma_max_toeplitz": 0.9800000190734863,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0115"
+  },
+  {
+    "rank2_eff": 9.194028854370117,
+    "rank_state_eff": 7.978166103363037,
+    "mc_total": 0.04001188278198242,
+    "kernel_sigma_max_toeplitz": 0.9800000786781311,
+    "run_dir": "IQ_RCNN\\IQ_results_RC\\search_20260114_230905\\run_0116"
+  }
+]

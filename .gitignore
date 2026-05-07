@@ -1,0 +1,8 @@
+__pycache__/
+checkpoints/
+IQ_checkpoints/
+IQ_results_scan/
+guo/node_modules/
+guo/dist/
+*.pyc
+.DS_Store

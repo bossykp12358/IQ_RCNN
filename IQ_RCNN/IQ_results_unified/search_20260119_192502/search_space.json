@@ -1,0 +1,37 @@
+{
+  "conv_kernel_size": [
+    3
+  ],
+  "input_scaling": [
+    0.1
+  ],
+  "decision_delay": [
+    2
+  ],
+  "leak_rate": [
+    0.9
+  ],
+  "ridge_lambda": [
+    1e-05
+  ],
+  "kernel_init.type": [
+    "svd_toeplitz"
+  ],
+  "kernel_init.delay_slope": [
+    -2,
+    -1,
+    -0.5,
+    -0.25,
+    0,
+    0.25,
+    0.5,
+    1,
+    2
+  ],
+  "boundary_mode": [
+    "linear"
+  ],
+  "injection_mode": [
+    "pm_nonlinear"
+  ]
+}

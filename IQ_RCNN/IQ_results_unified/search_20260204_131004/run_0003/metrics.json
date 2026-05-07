@@ -1,0 +1,14 @@
+{
+  "task": "mackey_glass",
+  "train_mode": "ridge",
+  "nmse_var": 1.574836537828035e-05,
+  "rank_state_eff_impulse_post_pd": 5.5916571617126465,
+  "rank2_eff": 11.05933952331543,
+  "rank_state_eff": 5.198490619659424,
+  "mc_total": 0.0,
+  "rank_state_eff_pre_pd_iq": 6.829665660858154,
+  "mc_total_pre_pd_iq": 7.946544587612152,
+  "rank_state_eff_task_post_pd": 1.4504477977752686,
+  "final_kernel_l2": 0.931480348110199,
+  "init_kernel_l2": 0.9599998593330383
+}

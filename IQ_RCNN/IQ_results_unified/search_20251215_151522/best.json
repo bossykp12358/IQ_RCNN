@@ -1,0 +1,13 @@
+{
+  "criterion": "min_ser",
+  "best": {
+    "task": "pam4",
+    "train_mode": "ridge",
+    "ser": 0.0023519350010690614,
+    "final_kernel_l2": 0.9087555408477783,
+    "init_kernel_l2": 0.9313073754310608,
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20251215_151522\\run_0001",
+    "loss_len": 60,
+    "final_loss": 0.08433888107538223
+  }
+}

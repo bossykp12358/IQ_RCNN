@@ -1,0 +1,14 @@
+{
+  "task": "narma10",
+  "train_mode": "ridge",
+  "nmse_var": 1.0115362734890236,
+  "rank_state_eff_impulse_post_pd": 2.138786554336548,
+  "rank2_eff": 11.24534797668457,
+  "rank_state_eff": 2.5982699394226074,
+  "mc_total": 0.0,
+  "rank_state_eff_pre_pd_iq": 4.116379261016846,
+  "mc_total_pre_pd_iq": 8.205475091934204,
+  "rank_state_eff_task_post_pd": 1.0000190734863281,
+  "final_kernel_l2": 0.7216838002204895,
+  "init_kernel_l2": 0.6061917543411255
+}

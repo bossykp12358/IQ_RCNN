@@ -1,0 +1,54 @@
+[
+  {
+    "task": "pam4",
+    "train_mode": "ridge",
+    "ser": 0.0012828736369467607,
+    "rank2_eff": 13.688285827636719,
+    "rank_state_eff": 1.136091947555542,
+    "mc_total": 3.4142200350761414,
+    "final_kernel_l2": 1.04490327835083,
+    "init_kernel_l2": 0.957525372505188,
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_202438\\run_0000",
+    "loss_len": 40,
+    "final_loss": 0.0716322809457779
+  },
+  {
+    "task": "pam4",
+    "train_mode": "ridge",
+    "ser": 0.0010690613641223007,
+    "rank2_eff": 22.147659301757812,
+    "rank_state_eff": 1.2931517362594604,
+    "mc_total": 4.318161129951477,
+    "final_kernel_l2": 0.9794114828109741,
+    "init_kernel_l2": 0.957525372505188,
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_202438\\run_0001",
+    "loss_len": 40,
+    "final_loss": 0.07300038635730743
+  },
+  {
+    "task": "pam4",
+    "train_mode": "ridge",
+    "ser": 0.0008552490912978405,
+    "rank2_eff": 20.87592124938965,
+    "rank_state_eff": 1.6838359832763672,
+    "mc_total": 4.043984472751617,
+    "final_kernel_l2": 0.9644460082054138,
+    "init_kernel_l2": 0.957525372505188,
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_202438\\run_0002",
+    "loss_len": 40,
+    "final_loss": 0.06742889434099197
+  },
+  {
+    "task": "pam4",
+    "train_mode": "ridge",
+    "ser": 0.0008552490912978405,
+    "rank2_eff": 16.530210494995117,
+    "rank_state_eff": 1.8671573400497437,
+    "mc_total": 3.9589938521385193,
+    "final_kernel_l2": 0.9396926760673523,
+    "init_kernel_l2": 0.957525372505188,
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260118_202438\\run_0003",
+    "loss_len": 40,
+    "final_loss": 0.06839177012443542
+  }
+]

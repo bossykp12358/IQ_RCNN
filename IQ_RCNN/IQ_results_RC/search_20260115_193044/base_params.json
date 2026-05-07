@@ -1,0 +1,33 @@
+{
+  "task": "narma10",
+  "N_points": 1024,
+  "N_virtual_neurons": 64,
+  "f_mod": 10000000000.0,
+  "f_mod_index_step": 10,
+  "beta2_loop_total": 1e-25,
+  "injection_mode": "center",
+  "boundary_mode": "linear",
+  "window_size": 1,
+  "input_scaling": 1,
+  "leak_rate": 0.95,
+  "conv_kernel_size": 11,
+  "kernel_l1_normalize": false,
+  "kernel_init": {
+    "type": "svd_toeplitz",
+    "target_rho": 0.96,
+    "delay_slope": 2.0,
+    "random_phase_scale": 0.02,
+    "n_fft": 2048
+  },
+  "rc_max_delay": 10,
+  "impulse_len": 20,
+  "rc_do_random_drive": true,
+  "rc_test_len": 600,
+  "washout_len": 50,
+  "train_len": 600,
+  "ridge_lambda": 0.0001,
+  "heatmap_clip_percentiles": [
+    5.0,
+    95.0
+  ]
+}

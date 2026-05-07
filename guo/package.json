@@ -1,0 +1,30 @@
+{
+  "name": "guo",
+  "version": "1.0.0",
+  "description": "Claude Code Desktop - Shiba Inu Pet Companion",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.guo.claude-pet",
+    "productName": "Guo",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.png"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}

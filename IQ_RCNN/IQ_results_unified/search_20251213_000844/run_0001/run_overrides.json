@@ -1,0 +1,10 @@
+{
+  "conv_kernel_size": 13,
+  "input_scaling": 1.03,
+  "decision_delay": 2,
+  "leak_rate": 1.0,
+  "ridge_lambda": 1e-05,
+  "kernel_init.delay_slope": 0.0,
+  "boundary_mode": "circular",
+  "injection_mode": "center"
+}

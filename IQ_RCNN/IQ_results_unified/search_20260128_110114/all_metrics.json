@@ -1,0 +1,19 @@
+[
+  {
+    "task": "narma10",
+    "train_mode": "ridge",
+    "nmse_var": 0.25824551240904886,
+    "rank_state_eff_impulse_post_pd": 1.483681082725525,
+    "rank2_eff": 4.052944660186768,
+    "rank_state_eff": 1.6698144674301147,
+    "mc_total": 0.009095489978790283,
+    "rank_state_eff_pre_pd_iq": 2.460653305053711,
+    "mc_total_pre_pd_iq": 4.723769009113312,
+    "rank_state_eff_task_post_pd": 1.031312346458435,
+    "final_kernel_l2": 0.9516758918762207,
+    "init_kernel_l2": 0.9115945100784302,
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20260128_110114\\run_0000",
+    "loss_len": 100,
+    "final_loss": 0.0029486403800547123
+  }
+]

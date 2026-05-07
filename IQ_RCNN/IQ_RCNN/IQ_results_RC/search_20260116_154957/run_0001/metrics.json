@@ -1,0 +1,11 @@
+{
+  "rank2_eff": 3.878821849822998,
+  "rank_state_eff": 3.655304431915283,
+  "mc_total": 0.0,
+  "ser": 0.7482402276471469,
+  "kernel_sigma_max_toeplitz": 0.9200001358985901,
+  "rank_state_eff_post_pd": 3.655304431915283,
+  "mc_total_post_pd": 0.0,
+  "rank_state_eff_pre_pd_iq": 5.024400234222412,
+  "mc_total_pre_pd_iq": 7.9171077609062195
+}

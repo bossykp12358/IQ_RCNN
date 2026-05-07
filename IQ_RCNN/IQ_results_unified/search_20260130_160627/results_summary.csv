@@ -1,0 +1,2 @@
+run_index,error,task,train_mode,injection_mode,boundary_mode,conv_kernel_size,input_scaling,decision_delay,leak_rate,ridge_lambda,kernel_init.type,kernel_init.target_rho,kernel_init.delay_slope,kernel_init.random_phase_scale,ser,nmse_var,final_loss,init_kernel_l2,final_kernel_l2,loss_len,run_dir
+0,,narma10,ridge,pm_nonlinear,linear,13,0.5,1,0.95,1e-05,svd_toeplitz,0.96,-2,0.0,,0.1507758250753414,0.0012752702459692955,0.9599995613098145,0.8020709753036499,300,IQ_RCNN\IQ_results_unified\search_20260130_160627\run_0000

@@ -1,0 +1,7 @@
+{
+  "task": "pam4",
+  "train_mode": "ridge",
+  "ser": 0.008766303185802866,
+  "final_kernel_l2": 0.8934537172317505,
+  "init_kernel_l2": 0.8090000748634338
+}

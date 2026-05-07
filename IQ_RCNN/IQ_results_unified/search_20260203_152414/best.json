@@ -1,0 +1,5 @@
+{
+  "criterion": "min_nmse_var",
+  "best_metrics": null,
+  "best_params": null
+}

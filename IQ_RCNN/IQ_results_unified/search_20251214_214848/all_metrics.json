@@ -1,0 +1,12 @@
+[
+  {
+    "task": "pam4",
+    "train_mode": "ridge",
+    "ser": 0.261225045990325,
+    "final_kernel_l2": 1.0933239459991455,
+    "init_kernel_l2": 1.055775761604309,
+    "run_dir": "IQ_RCNN\\IQ_results_unified\\search_20251214_214848\\run_0000",
+    "loss_len": 100,
+    "final_loss": 0.7861696481704712
+  }
+]
