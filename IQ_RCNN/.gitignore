@@ -1,0 +1,12 @@
+# 实验结果输出目录（体积大，不入库）
+IQ_results_unified/
+IQ_RCNN/IQ_results_unified/
+
+# FSDD 语音数据集
+recordings/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/

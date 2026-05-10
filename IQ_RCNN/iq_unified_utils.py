@@ -283,8 +283,12 @@ def build_physical_grid_and_masks(p: Dict[str, Any]) -> Dict[str, Any]:
     omega = (2 * np.pi * np.arange(-N_points / 2, N_points / 2) * df).astype(np.float64)
 
     center_idx = N_points // 2
-    half_n = N_virtual_neurons // 2
-    idx_range = np.arange(-half_n, half_n)
+    # ======= 修复奇偶数神经元不对齐的 Bug =======
+    start_idx = -(N_virtual_neurons // 2)
+    end_idx = start_idx + N_virtual_neurons
+    idx_range = np.arange(start_idx, end_idx)
+    # ============================================
+    
     neuron_indices = (center_idx + step * idx_range).astype(int)
 
     p = dict(p)  # copy
@@ -417,13 +421,14 @@ def quantize_to_pam4_indices(x_levels: np.ndarray) -> np.ndarray:
     return np.argmin(np.abs(x_levels[:, None] - pam_levels[None, :]), axis=1).astype(int)
 
 
-def try_confusion_matrix(y_true: np.ndarray, y_pred: np.ndarray) -> np.ndarray | None:
+def try_confusion_matrix(y_true: np.ndarray, y_pred: np.ndarray, num_classes: int = 4) -> np.ndarray | None:
     """
     作用:尽量计算混淆矩阵；若环境缺 sklearn 则返回 None(不让程序崩)。
     """
     try:
         from sklearn.metrics import confusion_matrix
-        return confusion_matrix(y_true.astype(int), y_pred.astype(int), labels=[0, 1, 2, 3])
+        labels = list(range(num_classes))
+        return confusion_matrix(y_true.astype(int), y_pred.astype(int), labels=labels)
     except Exception:
         return None
 

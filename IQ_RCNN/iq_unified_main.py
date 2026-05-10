@@ -54,7 +54,7 @@ from matplotlib import cm as _cm
 from matplotlib.ticker import ScalarFormatter
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401  (用于 3D 图)
 
-from iq_data_utils import generate_pam4_data, generate_narma10_data, generate_mackey_glass
+from iq_data_utils import generate_pam4_data, generate_narma10_data, generate_mackey_glass, load_fsdd_data
 from iq_unified_model import UnifiedRCNN
 from iq_unified_utils import (
     build_physical_grid_and_masks,
@@ -643,13 +643,9 @@ def _confusion_matrix_fallback_4(y_true: np.ndarray, y_pred: np.ndarray, num_cla
     return cm
 
 
-def plot_confusion_matrix(cm: np.ndarray, ser: float, save_path: Path, class_names: Optional[List[str]] = None) -> None:
+def plot_confusion_matrix(cm: np.ndarray, metric_val: float, save_path: Path, class_names: Optional[List[str]] = None, metric_name: str = "SER") -> None:
     """
-    作用:把混淆矩阵画成图，并把 SER 标在图上(标题/角标)。
-
-    用户关心点:
-    - 混淆矩阵可以直观看出“错在哪两类之间”(例如 -1 和 +1 易混)
-    - SER 是整体指标；放在同一张图上便于汇报和对比不同 run
+    作用:把混淆矩阵画成图，并把评估指标(SER或Accuracy)标在图上。
     """
     cm = np.asarray(cm)
     if class_names is None:
@@ -657,7 +653,7 @@ def plot_confusion_matrix(cm: np.ndarray, ser: float, save_path: Path, class_nam
 
     plt.figure(figsize=(6.5, 5.5), dpi=150)
     plt.imshow(cm, interpolation="nearest", cmap="Blues")
-    plt.title(f"Confusion Matrix (SER={ser:.4g})")
+    plt.title(f"Confusion Matrix ({metric_name}={metric_val:.4g})")
     plt.colorbar(fraction=0.046, pad=0.04)
     tick_marks = np.arange(len(class_names))
     plt.xticks(tick_marks, class_names, rotation=0)
@@ -670,18 +666,11 @@ def plot_confusion_matrix(cm: np.ndarray, ser: float, save_path: Path, class_nam
     for i in range(cm.shape[0]):
         for j in range(cm.shape[1]):
             val = int(cm[i, j])
-            plt.text(
-                j,
-                i,
-                f"{val}",
-                ha="center",
-                va="center",
-                fontsize=9,
-                color="white" if val > thresh else "black",
-            )
+            plt.text(j, i, f"{val}", ha="center", va="center", fontsize=9,
+                     color="white" if val > thresh else "black")
 
-    # 角标再写一次 SER(防止标题被裁剪时看不到)
-    plt.gcf().text(0.02, 0.02, f"SER={ser:.4g}", fontsize=10)
+    # 角标再写一次 (防止标题被裁剪时看不到)
+    plt.gcf().text(0.02, 0.02, f"{metric_name}={metric_val:.4g}", fontsize=10)
     plt.tight_layout()
     save_path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(save_path)
@@ -1186,7 +1175,25 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
     # ==========================================================
     # 1) 数据生成 + 对齐(关键:decision_delay 会改变 Input/Target 对应关系)
     # ==========================================================
-    if task == "pam4":
+    if task == "fsdd":
+        # 加载数据, X_np 形状为 [N_samples, seq_len]
+        X_np, y_np = load_fsdd_data(p.get("fsdd_data_dir", "recordings"), num_coeffs=int(p.get("fsdd_num_coeffs", 18)))
+        num_total = X_np.shape[0]
+        
+        # 从配置字典中读取比例，如果没写默认就是 0.8
+        ratio = float(p.get("fsdd_train_ratio", 0.8)) 
+        train_len = int(num_total * ratio)
+        test_len = num_total - train_len
+        
+        train_indices = slice(0, train_len)
+        test_indices = slice(train_len, num_total)
+        
+        # FSDD 是回合制独立样本，无需 washout，为了兼容后续计算，我们设为 0
+        washout_len = 0
+        
+        y_tensor = torch.from_numpy(y_np).long()
+        X_tensor = torch.from_numpy(X_np).float()
+    elif task == "pam4":
         u, y_target_cont = generate_pam4_data(num_symbols=int(p["data_len"]), samples_per_symbol=1, snr_dB=float(p.get("snr_dB", 20)))
         # PAM4 偏置(强度探测/PM映射均适用)
         u = u + float(p.get("input_bias", 3.0))
@@ -1244,15 +1251,26 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
 
     X_tensor = torch.from_numpy(X_np).float()
 
-    washout_len = int(p.get("washout_len", 250))
-    train_len = int(p.get("train_len", 5000))
+    # ==========================================================
+    # 动态划分数据集与长度设定
+    # ==========================================================
     num_total = X_tensor.shape[0]
-    required = washout_len + train_len + 1
-    if num_total <= required:
-        raise ValueError(f"Data shortage: total={num_total}, required>{required}. Increase data_len or reduce washout/train_len.")
-
-    train_indices = slice(washout_len, washout_len + train_len)
-    test_indices = slice(washout_len + train_len, num_total)
+    
+    if task == "fsdd":
+        # FSDD 是独立回合任务，不需要冲刷，按 80% 划分训练集
+        washout_len = 0
+        train_len = int(num_total * 0.8)
+        train_indices = slice(0, train_len)
+        test_indices = slice(train_len, num_total)
+    else:
+        # PAM4 和 NARMA10 连续序列的旧逻辑
+        washout_len = int(p.get("washout_len", 250))
+        train_len = int(p.get("train_len", 5000))
+        required = washout_len + train_len + 1
+        if num_total <= required:
+            raise ValueError(f"Data shortage: total={num_total}, required>{required}. Increase data_len or reduce washout/train_len.")
+        train_indices = slice(washout_len, washout_len + train_len)
+        test_indices = slice(washout_len + train_len, num_total)
 
     # ==========================================================
     # 2) 模型构建(UnifiedRCNN 内部会按 injection_mode/boundary/kernel_init 走不同分支)
@@ -1345,8 +1363,19 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
             optimizer.zero_grad()
 
             # 训练阶段只跑必要长度，显著提速
-            states_all = model.get_states(X_dev_train, washout_len)  # length = sim_train_total - washout
-            states_train = states_all[:train_len, :]
+            if task == "fsdd":
+                # 神操作：直接传入全量张量 [train_len, 18, 1]，让 GPU 瞬间算完所有样本！
+                X_batch = X_dev_train.unsqueeze(-1) # 增加 Window=1 维度
+                
+                # states_train 出来的形状直接是 [train_len, 18, N_neurons]
+                states_train = model.get_states(X_batch, washout_len=0) 
+                
+                # 将特征在时空维度上完全展平: [train_len, 18 * N_neurons]
+                states_train = states_train.reshape(train_len, -1)
+            else:
+                # 原始连续任务逻辑
+                states_all = model.get_states(X_dev_train, washout_len)
+                states_train = states_all[:train_len, :]
 
             if standardize_states:
                 mu = states_train.mean(dim=0, keepdim=True)
@@ -1358,7 +1387,25 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
             ones = torch.ones(Xs.shape[0], 1, device=device, dtype=Xs.dtype)
             X_ridge = torch.cat([Xs, ones], dim=1)
 
-            if task == "pam4":
+            if task == "fsdd":
+                import torch.nn.functional as F
+                # 转换为 10 分类的 One-Hot [train_len, 10]
+                Y = F.one_hot(y_train_dev, num_classes=10).float() 
+                
+                # 岭回归，W_out 形状将是 [144+1, 10]
+                # 我们必须把 X_ridge.detach()，只把它当做常数矩阵去求 W_out！
+                with torch.no_grad():
+                    W_out = ridge_closed_form(X_ridge.detach(), Y, ridge_lambda)
+                
+                # 2. 现在 W_out 是一个不带梯度的固定权重矩阵了！
+                #我们用带梯度的、来自光学模型的 X_ridge 去乘以它，得到预测。
+                pred_scores = X_ridge @ W_out
+
+                # 3. 计算 Loss。此时的梯度链极其清爽：
+                #Loss -> pred_scores -> X_ridge -> BN -> 光学演化 -> 卷积核
+                loss = torch.mean((pred_scores - Y) ** 2)
+            
+            elif task == "pam4":
                 # 重要约定:ridge 模式下把 PAM4 作为“电平回归”问题
                 # - 训练:预测连续电平值 [-3,-1,1,3]
                 # - 评估:把连续输出量化到最近电平 -> 类别索引 -> 计算 SER
@@ -1495,8 +1542,21 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
 
     with torch.no_grad():
         if train_mode == "ridge":
-            # recompute states on full data and compute W_out on train
-            states_all = model.get_states(X_dev, washout_len)
+            # ---------------------------------------------------------
+            # Step 1: 获取全量 states_all (训练+测试的特征)
+            # ---------------------------------------------------------
+            if task == "fsdd":
+                X_batch_all = X_dev.unsqueeze(-1)
+                states_all_3d = model.get_states(X_batch_all, washout_len=0)
+                # 展平: [3000, 18 * N_neurons]
+                states_all = states_all_3d.reshape(X_dev.shape[0], -1) 
+            else:
+                # PAM4 / NARMA10 原逻辑：连续推断
+                states_all = model.get_states(X_dev, washout_len)
+            
+            # ---------------------------------------------------------
+            # Step 2: 划分数据集与特征标准化 (所有任务共用逻辑)
+            # ---------------------------------------------------------
             states_train = states_all[:train_len, :]
             states_test = states_all[train_len:, :]
 
@@ -1509,35 +1569,77 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
                 Xs_train = states_train
                 Xs_test = states_test
 
+            # 拼接常数项偏置 (加一列 1)
             ones_train = torch.ones(Xs_train.shape[0], 1, device=device, dtype=Xs_train.dtype)
             X_ridge_train = torch.cat([Xs_train, ones_train], dim=1)
             ones_test = torch.ones(Xs_test.shape[0], 1, device=device, dtype=Xs_test.dtype)
             X_ridge_test = torch.cat([Xs_test, ones_test], dim=1)
 
-            if task == "pam4":
+            # ---------------------------------------------------------
+            # Step 3: 根据任务计算闭式解，并进行评估
+            # ---------------------------------------------------------
+            if task == "fsdd":
+                import torch.nn.functional as F
+                # 转换训练标签为 One-Hot，训练 Readout
+                Y_train = F.one_hot(y_train_dev, num_classes=10).float()
+                W_out = ridge_closed_form(X_ridge_train, Y_train, ridge_lambda)
+                
+                readout_W_np = W_out.detach().cpu().numpy()
+                readout_is_ridge_bias_row = True
+                
+                # 在测试集预测
+                pred_test_scores = (X_ridge_test @ W_out).detach().cpu().numpy()
+                pred_idx = np.argmax(pred_test_scores, axis=1) # 10分类取最大分数
+                y_true = y_tensor[test_indices].numpy()
+                
+                # 计算准确率和错误率
+                accuracy = float(np.mean(pred_idx == y_true))
+                metrics["accuracy"] = accuracy
+                metrics["error_rate"] = 1.0 - accuracy 
+                
+                np.save(run_dir / "fsdd_pred_classes.npy", pred_idx)
+                np.save(run_dir / "fsdd_true_classes.npy", y_true)
+                
+                # 画混淆矩阵
+                cm = try_confusion_matrix(y_true, pred_idx, num_classes=10)
+                if cm is None:
+                    cm = _confusion_matrix_fallback_4(y_true, pred_idx, num_classes=10)
+                np.save(run_dir / "fsdd_confusion_matrix.npy", cm)
+                
+                class_names = [str(i) for i in range(10)]
+                plot_confusion_matrix(cm, metric_val=accuracy, save_path=run_dir / "fsdd_confusion_matrix.png", class_names=class_names, metric_name="Accuracy")
+                
+            elif task == "pam4":
                 y_levels = pam_levels_t[y_train_dev]
                 Y = y_levels.unsqueeze(1)
                 W_out = ridge_closed_form(X_ridge_train, Y, ridge_lambda)
+                
                 readout_W_np = W_out.detach().cpu().numpy()
                 readout_is_ridge_bias_row = True
+                
                 pred_test_levels = (X_ridge_test @ W_out).squeeze(1).detach().cpu().numpy()
                 pred_idx = quantize_to_pam4_indices(pred_test_levels)
                 y_true = y_tensor[test_indices].numpy().astype(int)
                 ser = float(np.mean(pred_idx != y_true))
                 metrics["ser"] = ser
+                
                 np.save(run_dir / "pam4_pred_levels.npy", pred_test_levels)
                 np.save(run_dir / "pam4_pred_classes.npy", pred_idx)
                 np.save(run_dir / "pam4_true_classes.npy", y_true)
+                
                 cm = try_confusion_matrix(y_true, pred_idx)
                 if cm is None:
                     cm = _confusion_matrix_fallback_4(y_true, pred_idx, num_classes=4)
                 np.save(run_dir / "pam4_confusion_matrix.npy", cm)
-                # 类别名按 PAM4 电平顺序标注(更直观)
+                
                 class_names = ["-3", "-1", "+1", "+3"]
-                plot_confusion_matrix(cm, ser=ser, save_path=run_dir / "pam4_confusion_matrix.png", class_names=class_names)
+                plot_confusion_matrix(cm, metric_val=ser, save_path=run_dir / "pam4_confusion_matrix.png", class_names=class_names, metric_name="SER")
+                
             else:
+                # NARMA10 / Mackey-Glass
                 Y = y_train_dev.unsqueeze(1)
                 W_out = ridge_closed_form(X_ridge_train, Y, ridge_lambda)
+                
                 readout_W_np = W_out.detach().cpu().numpy()
                 readout_is_ridge_bias_row = True
                 
@@ -1551,14 +1653,15 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
                 task_prefix = str(p.get("task", "narma10")).lower()
                 np.save(run_dir / f"{task_prefix}_pred.npy", pred_test)
                 np.save(run_dir / f"{task_prefix}_true.npy", y_true)
-                #narma10 预测结果可视化
+                
+                # 可视化结果
                 try:
                     vis_len = min(len(y_true), 200)
                     plt.figure(figsize=(12, 5), dpi=150)
                     plt.plot(np.arange(vis_len), y_true[:vis_len], 'k-', lw=1.5, alpha=0.6, label="Target")
                     plt.plot(np.arange(vis_len), pred_test[:vis_len], 'r--', lw=1.5, alpha=0.9, label="Prediction")
                     nmse_val = metrics.get("nmse_var", 0.0)
-                    plt.title(f"NARMA10 Prediction (First {vis_len} steps) | NMSE={nmse_val:.5g}", fontsize=12)
+                    plt.title(f"{task_prefix.upper()} Prediction (First {vis_len} steps) | NMSE={nmse_val:.5g}", fontsize=12)
                     plt.legend()
                     plt.grid(True, alpha=0.3)
                     plt.tight_layout()
@@ -1828,7 +1931,9 @@ def main():
 
     # ---- 基础参数(单次跑/搜索共用)----
     base_p: Dict[str, Any] = {
-        "task": "narma10",  # 'pam4' or 'narma10' or 'mackey_glass'
+        "task": "fsdd",  # 'pam4' or 'narma10' or 'mackey_glass' or 'fsdd'
+        "fsdd_data_dir": "recordings", # FSDD 音频所在文件夹
+        "fsdd_num_coeffs": 18,         # 单个样本长度 (MFCC维度)
         "prediction_steps": 1, #mackey_glass任务需要的参数，表示预测步数
         "data_len": 3200,
         "snr_dB": 20,       # PAM4 SNR
@@ -1876,7 +1981,7 @@ def main():
         # - 目的：避免 N_points=1024 时“总能量天然是 1024 量级”造成能量曲线尺度困惑
         # - 默认建议：先开着用于分析；若你要严格复刻旧脚本的绝对幅度标定，可关掉
         # ----------------------------------------------------------
-        "input_energy_normalize": True,
+        "input_energy_normalize": False,
         "input_energy_target": 1.0,
 
         # 卷积核
@@ -1889,9 +1994,10 @@ def main():
         # 训练设置
         "train_mode": "ridge",  # 'ridge' or 'full'
         "washout_len": 320,
-        "train_len": 1800,
+        "train_len": 1800,     #用于PAM4信道均衡或混沌序列预测等任务的训练样本数
+        "fsdd_train_ratio": 0.8,  # 专属于 FSDD 的训练集比例
         "phase1_epochs": 50,     # full 用
-        "phase2_epochs": 100,     # ridge/full 都用
+        "phase2_epochs": 0,     # ridge/full 都用
         "learning_rate": 1e-3,   # readout lr(full)
         "conv_lr": 5e-3,         # kernel lr
         "ridge_lambda": 1e-5,
@@ -1929,19 +2035,19 @@ def main():
     # 你可以把以前所有脚本的搜索项都放进来(key 支持 a.b 写 kernel_init.delay_slope 这种嵌套)
     search_space: Dict[str, List[Any]] = {
         # 典型 PM 搜索项
-        "N_virtual_neurons": [16],
-        "conv_kernel_size": [9],
+        "N_virtual_neurons": [1],
+        "conv_kernel_size": [1],
         "input_scaling": [0.5],
         "decision_delay": [1],
-        "leak_rate": [0.9],
-        "ridge_lambda": [1e-6],
+        "leak_rate": [0.25],
+        "ridge_lambda": [1e-2],
         # 初始化类型也纳入扫描：对比 svd_toeplitz vs random 的效果
         # 说明：
         # - 当 type='random' 时，kernel_init.target_rho / delay_slope / n_fft 等字段会被忽略
         # - random 初始化通常更“自由”但可能更不稳定；如遇发散可考虑把 base_p['kernel_l1_normalize']=True 或降低 conv_lr
         "kernel_init.type": ["svd_toeplitz"],
         # 初始化不对称性 slope
-        "kernel_init.delay_slope": [-2,-1,0,1,2],
+        "kernel_init.delay_slope": [0],
         # 边界模式也可扫"circular", "linear"
         "boundary_mode": ["linear"],
         # 注入模式也可扫(注意:masked 需要 mask；pm_nonlinear 需要 rf_wave)
@@ -1952,7 +2058,7 @@ def main():
         # 激光线宽/相位噪声开关也纳入搜索空间（你提出的新需求）
         "laser_phase_noise_enable": [False],
         #一个虚假的参数，为了保持同一参数下不同random初始化卷积核的使用
-        "repeat_idx": [1], 
+        "repeat_idx": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], 
     }
 
     # ---- 输出目录 ----
@@ -2232,45 +2338,54 @@ def main():
 
     write_csv(session_dir / "results_summary.csv", summary_rows, fieldnames=preferred_cols)
 
-    # 给一个简单“最优”摘要(按 pam4 的 ser 或 narma 的 nmse_var)
+# ==========================================================
+    # 给一个“最优”摘要并绘制超参散点图
+    # ==========================================================
+    task_name = str(base_p.get("task", "pam4")).lower()
     best = None
-    if str(base_p.get("task", "pam4")).lower() == "pam4":
-        preferred_metric = "ser"
-        best_ser = float("inf")
+    higher_is_better_for_task = False # 记录画图时颜色越亮代表越好还是越差
+
+    if task_name == "fsdd":
+        preferred_metric = "accuracy"
+        best_val = -float("inf")
+        higher_is_better_for_task = True # 准确率越大越好
         for m in all_metrics:
-            if "ser" in m and m["ser"] is not None and m["ser"] < best_ser:
-                best_ser = m["ser"]
+            if "accuracy" in m and m["accuracy"] is not None and m["accuracy"] > best_val:
+                best_val = m["accuracy"]
                 best = m
-        # best.json 里写入“最优 run 的完整参数 + 指标”，方便你直接复现实验
-        best_params = None
-        if isinstance(best, dict) and best.get("run_dir"):
-            rp = Path(str(best["run_dir"]))
-            pp = rp / "params.json"
-            if pp.exists():
-                try:
-                    with open(pp, "r", encoding="utf-8") as f:
-                        best_params = json.load(f)
-                except Exception:
-                    best_params = None
-        save_json(session_dir / "best.json", {"criterion": "min_ser", "best_metrics": best, "best_params": best_params})
+        criterion_str = "max_accuracy"
+        
+    elif task_name == "pam4":
+        preferred_metric = "ser"
+        best_val = float("inf")
+        for m in all_metrics:
+            if "ser" in m and m["ser"] is not None and m["ser"] < best_val:
+                best_val = m["ser"]
+                best = m
+        criterion_str = "min_ser"
+        
     else:
         preferred_metric = "nmse_var"
-        best_nmse = float("inf")
+        best_val = float("inf")
         for m in all_metrics:
-            if "nmse_var" in m and m["nmse_var"] is not None and m["nmse_var"] < best_nmse:
-                best_nmse = m["nmse_var"]
+            if "nmse_var" in m and m["nmse_var"] is not None and m["nmse_var"] < best_val:
+                best_val = m["nmse_var"]
                 best = m
-        best_params = None
-        if isinstance(best, dict) and best.get("run_dir"):
-            rp = Path(str(best["run_dir"]))
-            pp = rp / "params.json"
-            if pp.exists():
-                try:
-                    with open(pp, "r", encoding="utf-8") as f:
-                        best_params = json.load(f)
-                except Exception:
-                    best_params = None
-        save_json(session_dir / "best.json", {"criterion": "min_nmse_var", "best_metrics": best, "best_params": best_params})
+        criterion_str = "min_nmse_var"
+
+    # 保存 best.json
+    best_params = None
+    if isinstance(best, dict) and best.get("run_dir"):
+        rp = Path(str(best["run_dir"]))
+        pp = rp / "params.json"
+        if pp.exists():
+            try:
+                import json as _json
+                with open(pp, "r", encoding="utf-8") as f:
+                    best_params = _json.load(f)
+            except Exception:
+                best_params = None
+    save_json(session_dir / "best.json", {"criterion": criterion_str, "best_metrics": best, "best_params": best_params})
 
     # ==========================================================
     # 额外可视化：指标(SER/NMSE)随超参变化（1D/2D/3D）

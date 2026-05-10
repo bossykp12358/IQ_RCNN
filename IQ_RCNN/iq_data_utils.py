@@ -1,6 +1,56 @@
 # iq_data_utils.py - IQ版本的数据生成工具
 
 import numpy as np
+import os
+
+def load_fsdd_data(data_dir: str, num_coeffs: int = 18):
+    """
+    加载 FSDD 数据集并预处理
+    将每段音频提取 MFCC 并对时间帧取平均，得到一个长度为 num_coeffs 的一维向量。
+    这个向量将被视为长度为 num_coeffs 的时间序列送入储备池。
+    """
+    try:
+        import librosa
+    except ImportError:
+        raise ImportError("处理 FSDD 数据集需要 librosa 库，请运行 `pip install librosa`")
+
+    if not os.path.exists(data_dir):
+        raise FileNotFoundError(f"找不到目录: {data_dir}。请确保音频存放在该目录下。")
+
+    files = [f for f in os.listdir(data_dir) if f.endswith('.wav')]
+    if len(files) == 0:
+        raise ValueError(f"在 {data_dir} 中未找到 .wav 文件！")
+
+    X_list = []
+    y_list = []
+
+    for f in files:
+        # FSDD 命名格式: digit_speaker_index.wav
+        label = int(f.split('_')[0])
+        filepath = os.path.join(data_dir, f)
+        
+        # 加载音频
+        signal, sr = librosa.load(filepath, sr=None)
+        
+        # 提取 MFCC (librosa 默认形状为 [n_mfcc, time_frames])
+        mfccs = librosa.feature.mfcc(y=signal, sr=sr, n_mfcc=num_coeffs, n_fft=1024, hop_length=256)
+        
+        # 在时间帧维度取平均 (对齐 MATLAB 中的 mean(mfccs, 1))
+        mfcc_mean = np.mean(mfccs, axis=1) 
+        
+        # 归一化 (对齐 MATLAB 中的 norm)
+        norm_val = np.linalg.norm(mfcc_mean) + 1e-12
+        mfcc_seq = mfcc_mean / norm_val
+        
+        X_list.append(mfcc_seq)
+        y_list.append(label)
+
+    X = np.stack(X_list, axis=0) # 形状: [N_samples, num_coeffs]
+    y = np.array(y_list, dtype=np.int64) # 形状: [N_samples]
+
+    # 打乱数据以保证训练效果
+    idx = np.random.permutation(len(X))
+    return X[idx], y[idx]
 
 def generate_narma10_data(data_len, seed):
     np.random.seed(seed)
