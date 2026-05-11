@@ -13,7 +13,7 @@ iq_unified_main.py
 
 ==========================================================
 请优先在 main() 里的这几个位置改参数,不要到处改:
-1) base_p:单次实验/搜索的“默认参数”
+1) base_p:单次实验/搜索的"默认参数"
    - 切换模式:injection_mode / boundary_mode / train_mode
    - 物理网格:N_points / N_virtual_neurons / f_mod / f_mod_index_step / beta2_loop_total
    - ISI 对齐:decision_delay / window_size
@@ -87,9 +87,9 @@ def ridge_closed_form(X: torch.Tensor, Y: torch.Tensor, base_lambda: float) -> t
     闭式岭回归解(稳定版本):
       W = (X^T X + λI)^(-1) X^T Y
 
-    为什么要“稳定版本”:
+    为什么要"稳定版本":
     - 在某些超参组合下 X^T X 可能病态/接近奇异
-    - 这里采用“逐步放大 λ + 失败回退 pinv”的策略,避免直接崩溃
+    - 这里采用"逐步放大 λ + 失败回退 pinv"的策略,避免直接崩溃
 
     你作为用户一般不需要改这里；
     如果你想更快/更稳,可以:
@@ -117,8 +117,8 @@ def plot_kernel_shape(kernel_complex: np.ndarray, save_path: Path, title: str = 
     - 虚部 Im(h)
 
     设计目的:
-    - 你在搜索时不只是看 SER,还要看“物理参数长什么样”
-    - 这张图用于分析 kernel 是否变成“偏置/非对称/长记忆”等形态
+    - 你在搜索时不只是看 SER,还要看"物理参数长什么样"
+    - 这张图用于分析 kernel 是否变成"偏置/非对称/长记忆"等形态
     """
     k = kernel_complex
     k_size = len(k)
@@ -273,7 +273,7 @@ def plot_pm_input_comb_levels(
     pam4_levels: Tuple[float, float, float, float] = (-3.0, -1.0, 1.0, 3.0),
 ) -> None:
     """
-    可视化：PAM4 不同电平加载到 PM（pm_nonlinear）后，输入在“频率晶格(neuron_indices)”上的频梳分布。
+    可视化：PAM4 不同电平加载到 PM（pm_nonlinear）后，输入在"频率晶格(neuron_indices)"上的频梳分布。
     - 每种电平一个例子
     - 使用模型的 _inject_input（因此会遵循当前 run 的 input_energy_normalize 设置）
     """
@@ -351,7 +351,7 @@ def plot_loss_curves_all(all_losses: List[List[float]], labels: List[str], save_
     把所有 run 的 loss 曲线画在同一张图里(对数坐标)。
 
     为什么需要:
-    - 你做的是“搜索”,不仅关心最终 SER,也关心训练是否稳定、是否快速收敛
+    - 你做的是"搜索",不仅关心最终 SER,也关心训练是否稳定、是否快速收敛
     - 多条曲线叠加能直观看出哪些超参组合容易发散/收敛慢
 
     用户建议:
@@ -359,7 +359,7 @@ def plot_loss_curves_all(all_losses: List[List[float]], labels: List[str], save_
       以免图太拥挤(你可以在这里做二次开发)
     """
     plt.figure(figsize=(10, 6), dpi=150)
-    # 保持曲线/legend 的“原始顺序”(即 run 收集时的顺序)：
+    # 保持曲线/legend 的"原始顺序"(即 run 收集时的顺序)：
     # - 更适合你按 search_space 的枚举顺序去观察某几个被扫参数的影响
     for i, losses in enumerate(all_losses):
         if len(losses) == 0:
@@ -403,7 +403,7 @@ def plot_metric_vs_hparams(
     higher_is_better: bool = False,
 ) -> None:
     """
-    根据“本次真的在扫的参数维度(1/2/3)”画出指标(SER/NMSE)随超参变化的可视化：
+    根据"本次真的在扫的参数维度(1/2/3)"画出指标(SER/NMSE)随超参变化的可视化：
     - 1 维：折线图
     - 2 维：灰度/热力图
     - 3 维：3D 散点图
@@ -439,7 +439,7 @@ def plot_metric_vs_hparams(
         if metric_val is None:
             continue
 
-        # 参数值：优先从 params.json 读，确保是“实际运行值”
+        # 参数值：优先从 params.json 读，确保是"实际运行值"
         pvals = {}
         params_path = run_dir_p / "params.json"
         if params_path.exists():
@@ -577,7 +577,7 @@ def plot_metric_vs_hparams(
 
         fig = plt.figure(figsize=(10.5, 7), dpi=150)
         ax = fig.add_subplot(111, projection="3d")
-        # 颜色：metric 越小越“好”则用反色 cmap；越大越好则用正向 cmap
+        # 颜色：metric 越小越"好"则用反色 cmap；越大越好则用正向 cmap
         norm = (Mv - np.nanmin(Mv)) / (np.nanmax(Mv) - np.nanmin(Mv) + 1e-12)
         colors = (_cm.viridis(norm) if higher_is_better else _cm.viridis_r(norm))
         ax.scatter(X, Y, Z, c=colors, s=35, alpha=0.9)
@@ -629,7 +629,7 @@ def _confusion_matrix_fallback_4(y_true: np.ndarray, y_pred: np.ndarray, num_cla
 
     为什么需要:
     - `try_confusion_matrix()` 会在缺少 sklearn 时返回 None
-    - 但你希望“每一次 run 都保存混淆矩阵”，所以这里提供一个 numpy 版本兜底
+    - 但你希望"每一次 run 都保存混淆矩阵"，所以这里提供一个 numpy 版本兜底
 
     说明:
     - 默认用于 PAM4(4 类)。若你未来扩展到更多类，可传 num_classes。
@@ -692,7 +692,7 @@ def _plot_impulse_heatmap_from_spectrum(
 ) -> None:
     """
     把 debug 的 `spectrum_over_time`（每步 A_w_conv）画成 N(神经元) x L(环路步数) 的热图，
-    并可选把 t=0 的“注入频谱”作为最左侧一列。
+    并可选把 t=0 的"注入频谱"作为最左侧一列。
     """
     spec = dbg.get("spectrum_over_time", None)
     if spec is None or len(spec) == 0:
@@ -765,10 +765,10 @@ def _plot_task_neuron_power_heatmap(
     eps: float = 1e-18,
 ) -> None:
     """
-    任务驱动（PAM4 输入序列）下的“频率晶格演化热图”：
+    任务驱动（PAM4 输入序列）下的"频率晶格演化热图"：
     - neuron_power_over_time: shape [T, N]（每一步 neuron 的功率）
     - 画成 [N, T] 热图，并在图上标注 washout/train 分界线
-    - 可选在最左侧 prepend 输入频谱列（对齐你之前的“input 放在最左边一列”习惯）
+    - 可选在最左侧 prepend 输入频谱列（对齐你之前的"input 放在最左边一列"习惯）
     """
     X = np.asarray(neuron_power_over_time, dtype=np.float64)
     if X.ndim != 2 or X.shape[0] < 1 or X.shape[1] < 1:
@@ -863,7 +863,7 @@ def _post_train_rc_analysis(
         p_imp = copy.deepcopy(p)
         p_imp["injection_mode"] = "center"
         p_imp["input_scaling"] = float(p.get("rc_impulse_input_scaling", 1.0))
-        # impulse 分析默认不做能量归一化，避免把“输入幅度/能量”这一维度压扁
+        # impulse 分析默认不做能量归一化，避免把"输入幅度/能量"这一维度压扁
         p_imp["input_energy_normalize"] = False
         p_imp["debug_save_full_spectrum_over_time"] = True
         p_imp["debug_save_last_spectrum"] = False
@@ -909,7 +909,7 @@ def _post_train_rc_analysis(
             title=f"Impulse Lattice Flow | K={p.get('conv_kernel_size')} | N={p.get('N_virtual_neurons')}",
             input_spectrum_col=A_w_in0,
             input_col_label="injection",
-            # 默认用线性功率显示，更容易看出“单向传输”的主轨迹
+            # 默认用线性功率显示，更容易看出"单向传输"的主轨迹
             log_power=True,
             clip_percentiles=tuple(p.get("rc_impulse_clip_percentiles", (0.0, 100))),
             vmin=-8,
@@ -990,7 +990,7 @@ def _post_train_rc_analysis(
             T_total = washout_len + train_len + test_len
             # 重要：这里默认用 center 注入（与 iq_RC_main 对齐），并关闭能量归一化，
             # 否则在 pm_nonlinear + 小 input_scaling + 能量归一下，PD 后功率态往往几乎不随输入变化，
-            # 会导致 rank_state_eff “虚小”(接近 1)且与 SER 相关性很弱。
+            # 会导致 rank_state_eff "虚小"(接近 1)且与 SER 相关性很弱。
             u = (2.0 * torch.rand(T_total, device=device, dtype=torch.float32) - 1.0).float()
             u_win = _make_windows_1d(u, window_size=int(p.get("window_size", 1)))
 
@@ -1059,7 +1059,7 @@ def _post_train_rc_analysis(
         save_json(run_dir / "rc_mc_error.json", {"error": str(e)})
 
     # ---------------- rank1 on task drive (PAM4 windows) ----------------
-    # 这条指标更“贴近 SER”：因为它使用与你训练/评估 SER 完全同分布的输入序列与同观测方式(PD 后功率态)。
+    # 这条指标更"贴近 SER"：因为它使用与你训练/评估 SER 完全同分布的输入序列与同观测方式(PD 后功率态)。
     try:
         if task_u_windows is not None and int(task_train_len) > 0:
             p_task = copy.deepcopy(p)
@@ -1083,11 +1083,11 @@ def _post_train_rc_analysis(
 
 def plot_loop_energy_curve(loop_energy: Union[List[float], np.ndarray], save_path: Path, title: str = "") -> None:
     """
-    作用:可视化“环路总体能量”随时间步的变化。
+    作用:可视化"环路总体能量"随时间步的变化。
 
     背景/你关心的物理含义:
     - 在 UnifiedRCNN 的物理迭代里，我们在每个时间步 k 都有一个频域场 A_w_conv
-    - 这里的 loop_energy[k] = sum(|A_w_conv|^2)，可以理解为“环路内信号能量/功率”指标
+    - 这里的 loop_energy[k] = sum(|A_w_conv|^2)，可以理解为"环路内信号能量/功率"指标
     - 你可以用它判断系统是否存在能量爆炸、是否进入稳态、不同超参下能量如何变化
 
     输出:
@@ -1120,11 +1120,11 @@ def plot_last_neuron_spectrum(
     title: str = "",
 ) -> None:
     """
-    作用：把“最后一个时间步”的环路频域场 A_w_conv 在虚拟神经元频点上的分布画出来。
+    作用：把"最后一个时间步"的环路频域场 A_w_conv 在虚拟神经元频点上的分布画出来。
 
     你关心的物理含义：
     - neuron_indices 对应你选取的频率格点（虚拟神经元）
-    - 这里画的是功率 |A_w_conv[neuron_indices]|^2，能直观看出“能量集中在哪些神经元/频率上”
+    - 这里画的是功率 |A_w_conv[neuron_indices]|^2，能直观看出"能量集中在哪些神经元/频率上"
 
     输出：
     - save_path: PNG
@@ -1167,7 +1167,7 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
     - PAM4: pred_levels/pred_classes/true_classes/confusion_matrix(可选)
 
     设计理由:
-    - “一次 run = 一套可复现产物”,避免你后续回头找不到当时参数/结果
+    - "一次 run = 一套可复现产物",避免你后续回头找不到当时参数/结果
     """
     p = build_physical_grid_and_masks(p_in)
     task = str(p.get("task", "pam4")).lower()
@@ -1202,7 +1202,7 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
         y_idx = np.vectorize(level_to_idx.get)(y_target_cont).astype(np.int64)
         # 统一对齐逻辑:
         # - decision_delay=d 时:输入用 u[k+d],目标用 y[k]
-        #   直观解释:让系统“看见未来一小段”,从而利用物理记忆补偿 ISI(与你旧的 pm_delay 脚本一致)
+        #   直观解释:让系统"看见未来一小段",从而利用物理记忆补偿 ISI(与你旧的 pm_delay 脚本一致)
         X_np, y_np = prepare_supervised_dataset(p, raw_u=u, raw_target_idx=y_idx)
         y_tensor = torch.from_numpy(y_np).long()
     
@@ -1235,7 +1235,7 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
         #u = u + float(p.get("input_bias", 0.0))
         
         # 6. 【参数消费】
-        #    我们已经手动把“未来”的数据挪到了 Target 数组里。
+        #    我们已经手动把"未来"的数据挪到了 Target 数组里。
         #    所以对于底层函数，它只需要一一对应(delay=0)即可。
         #    通过 deepcopy 屏蔽掉 decision_delay 参数，防止底层函数二次偏移。
         p_aligned = copy.deepcopy(p)
@@ -1274,7 +1274,7 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
 
     # ==========================================================
     # 2) 模型构建(UnifiedRCNN 内部会按 injection_mode/boundary/kernel_init 走不同分支)
-    #    新增需求:保存“初始化卷积核形状”(模型刚创建时的 kernel)
+    #    新增需求:保存"初始化卷积核形状"(模型刚创建时的 kernel)
     # ==========================================================
     model = UnifiedRCNN(p).to(device)
     init_kernel = to_numpy(model.get_conv_kernel())
@@ -1292,7 +1292,7 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
     # 能带/跳跃项（初始化核）
     try:
         # 同时输出两种口径：
-        # - logU：更物理的离散时间/Floquet 准能带（适用于“非接近单位矩阵”的 shift/单向耦合）
+        # - logU：更物理的离散时间/Floquet 准能带（适用于"非接近单位矩阵"的 shift/单向耦合）
         # - linear：仅做小扰动近似的线性哈密顿量（用于对照）
         plot_band(init_kernel, save_path=run_dir / "band_init_logU.png", title="Band (init kernel)", method="logU")
         plot_band(init_kernel, save_path=run_dir / "band_init_linear.png", title="Band (init kernel)", method="linear", hamiltonian_factor=-1j)
@@ -1302,7 +1302,7 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
 
     # ==========================================================
     # 3) 训练
-    # - ridge:只训练 conv_kernel；读出层用闭式岭回归 W_out(PAM4 在 ridge 下按“电平回归”训练)
+    # - ridge:只训练 conv_kernel；读出层用闭式岭回归 W_out(PAM4 在 ridge 下按"电平回归"训练)
     # - full:读出层 + 物理核一起 BP(分两阶段:先训 readout,再全参)
     # ==========================================================
     train_mode = str(p.get("train_mode", "ridge")).lower()
@@ -1329,7 +1329,7 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
     #
     # 你也可以在 base_p 里手动覆盖：
     #   p['train_sim_total'] = washout_len + train_len + extra
-    # 用于你想让训练阶段看到更多“未来样本”的情况(一般不需要)。
+    # 用于你想让训练阶段看到更多"未来样本"的情况(一般不需要)。
     # ==========================================================
     sim_train_total = int(p.get("train_sim_total", washout_len + train_len))
     sim_train_total = max(sim_train_total, washout_len + train_len)
@@ -1345,16 +1345,24 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
         criterion = nn.MSELoss()
 
     if train_mode == "ridge":
-        # freeze all except conv_kernel
+        # freeze all except trainable kernel params
         for param in model.parameters():
             param.requires_grad = False
-        model.conv_kernel.requires_grad = True
 
-        optimizer = torch.optim.Adam([{"params": model.conv_kernel, "lr": conv_lr}], weight_decay=1e-4)
+        if model.kernel_constraint_mode == "pm_bessel":
+            # PM 约束模式: 只训练调制深度 m (1 个标量参数控制卷积核形状)
+            pm_lr = float(p.get("pm_conv_lr", conv_lr * 10.0))
+            model.pm_modulation_depth.requires_grad = True
+            optimizer = torch.optim.Adam(
+                [{"params": model.pm_modulation_depth, "lr": pm_lr}], weight_decay=1e-4)
+        else:
+            model.conv_kernel.requires_grad = True
+            optimizer = torch.optim.Adam([{"params": model.conv_kernel, "lr": conv_lr}], weight_decay=1e-4)
+
         scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=max(20, phase2_epochs // 3), gamma=0.5)
 
         # ridge 特征是否标准化:
-        # - True:更接近“线性回归/岭回归”的常见做法,数值稳定性好
+        # - True:更接近"线性回归/岭回归"的常见做法,数值稳定性好
         # - False:保留绝对能量尺度(某些物理设置下可能更好)
         standardize_states = bool(p.get("ridge_standardize_states", True))
 
@@ -1406,7 +1414,7 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
                 loss = torch.mean((pred_scores - Y) ** 2)
             
             elif task == "pam4":
-                # 重要约定:ridge 模式下把 PAM4 作为“电平回归”问题
+                # 重要约定:ridge 模式下把 PAM4 作为"电平回归"问题
                 # - 训练:预测连续电平值 [-3,-1,1,3]
                 # - 评估:把连续输出量化到最近电平 -> 类别索引 -> 计算 SER
                 y_levels = pam_levels_t[y_train_dev]  # (train_len,)
@@ -1489,9 +1497,9 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
     plt.close()
 
     # ==========================================================
-    # 3.5) 额外可视化：最后一个 epoch 对应的“环路总体能量曲线”
+    # 3.5) 额外可视化：最后一个 epoch 对应的"环路总体能量曲线"
     # - 这里用 debug=True 重新跑一次物理前向，拿到 loop_energy_over_time
-    # - 这等价于“训练结束时(最后 epoch 后)系统在整段序列上的能量演化”
+    # - 这等价于"训练结束时(最后 epoch 后)系统在整段序列上的能量演化"
     # ==========================================================
     try:
         model.eval()
@@ -1508,9 +1516,9 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
             )
 
         # ==========================================================
-        # 3.6) 新增可视化：最后一圈（最后一个时间步）的“神经元频点信号分布”
+        # 3.6) 新增可视化：最后一圈（最后一个时间步）的"神经元频点信号分布"
         # - 保存 last_A_w_conv（全频谱 complex）
-        # - 保存/绘制 neuron_indices 上的功率分布（你要观察的“环路内部信号分布情况”）
+        # - 保存/绘制 neuron_indices 上的功率分布（你要观察的"环路内部信号分布情况"）
         # ==========================================================
         if isinstance(dbg, dict) and dbg.get("last_A_w_conv", None) is not None:
             last_A_w_conv = np.asarray(dbg["last_A_w_conv"])
@@ -1736,7 +1744,7 @@ def run_one_experiment(p_in: Dict[str, Any], run_dir: Path, device: torch.device
 
     # ---------- kernel save ----------
     # ==========================================================
-    # 5) 保存最终 kernel(用于你后续分析不同超参对“物理卷积核形状”的影响)
+    # 5) 保存最终 kernel(用于你后续分析不同超参对"物理卷积核形状"的影响)
     # ==========================================================
     kernel = to_numpy(model.get_conv_kernel())
     np.save(run_dir / "final_kernel_complex.npy", kernel)
@@ -1921,144 +1929,121 @@ def main():
     base_seed = 42
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     # ==========================================================
-    # 随机种子策略(你这次提出的“公平对比”关键点)
+    # 随机种子策略(你这次提出的"公平对比"关键点)
     # - "same":   所有 run 都使用同一个 seed(推荐用于比较 boundary/injection 等单因素影响)
     #             优点：交换 run 顺序不会改变数据/初始化随机性；差异更能归因于超参本身
-    #             缺点：无法估计“不同 seed 下的方差/鲁棒性”
+    #             缺点：无法估计"不同 seed 下的方差/鲁棒性"
     # - "per_run":每个 run 用不同 seed(base_seed + run_index)，用于评估随机性与鲁棒性
     # ==========================================================
-    seed_policy = "per_run"  # "same" | "per_run"
+    seed_policy = "same"  # "same" | "per_run"  —— 对照实验用 same, 差异归因于超参
 
-    # ---- 基础参数(单次跑/搜索共用)----
+    # ---- 基础参数(PAM4 IQ vs PM 对照实验)----
     base_p: Dict[str, Any] = {
-        "task": "fsdd",  # 'pam4' or 'narma10' or 'mackey_glass' or 'fsdd'
-        "fsdd_data_dir": "recordings", # FSDD 音频所在文件夹
-        "fsdd_num_coeffs": 18,         # 单个样本长度 (MFCC维度)
-        "prediction_steps": 1, #mackey_glass任务需要的参数，表示预测步数
+        "task": "pam4",
         "data_len": 3200,
-        "snr_dB": 20,       # PAM4 SNR
-        "input_bias": 3.0,  # PAM4 偏置
-        "mzm_bias": 0.785,  #当使用相位调制进行掩膜时，输入强度调制器偏置（参考论文）
-        "input_pm_mask_index": 7.9,     #当使用相位调制进行掩膜时，掩膜调制深度
+        "snr_dB": 20,
+        "input_bias": 3.0,
 
-        # 注入模式:'center' | 'masked' | 'pm_nonlinear' | 'intensity_pm_mask'
-        "injection_mode": "center",
-        # 边界模式:'circular'(roll,周期边界)| 'linear'(非循环边界,更接近有限物理系统)
+        # 注入与边界 (固定)
+        "injection_mode": "pm_nonlinear",
         "boundary_mode": "linear",
 
-        # 物理网格
+        # 物理网格 (固定)
         "N_points": 2**11,
         "N_virtual_neurons": 8,
         "f_mod": 10e9,
         "f_mod_index_step": 10,
         "beta2_loop_total": 1e-25,
 
-        # 输入/环路
+        # 共用 RC 超参 (固定: 521 run 先验已知最优)
         "window_size": 1,
-        "input_scaling": 1.03,
-        "leak_rate": 1.0,
-
-        # ----------------------------------------------------------
-        # 激光线宽/相位噪声（Wiener 相位随机游走）
-        # - enable=False:保持理想激光（无相位噪声）
-        # - linewidth_hz: 激光线宽（Hz），例如 1e5=100kHz，1e6=1MHz
-        # - dt:默认使用 dt*N_points 作为“一个环路步”的时间（由 build_physical_grid_and_masks 给出）
-        #   若你有真实环路周期 T_loop，可显式设置 laser_phase_noise_dt=T_loop
-        # ----------------------------------------------------------
-        "laser_phase_noise_enable": True,
-        "laser_linewidth_hz": 3e5,          # 300 kHz
-        "laser_phase_noise_dt": 10e-9,      # 10 ns (你的环路周期)
-        # 相位噪声作用对象：
-        # - "state":   只作用在回环场（默认，等价于把注入当作相位参考 -> 模拟“相对相位漂移”）
-        # - "injection":只作用在注入场（相当于回环场当参考）
-        # - "both_common":两者同相位旋转（整体相位，强度探测下几乎不影响）
-        # - "both_independent":两者独立相位噪声（模拟“独立激光/不完全相干”）
-        "laser_phase_noise_mode": "state",
-
-        # ----------------------------------------------------------
-        # 注入信号能量归一化(你提出的新需求)
-        # - 若为 True：每个时间步生成的 A_input 会被整体缩放到满足 sum(|A_input|^2)=input_energy_target
-        # - 目的：避免 N_points=1024 时“总能量天然是 1024 量级”造成能量曲线尺度困惑
-        # - 默认建议：先开着用于分析；若你要严格复刻旧脚本的绝对幅度标定，可关掉
-        # ----------------------------------------------------------
-        "input_energy_normalize": False,
-        "input_energy_target": 1.0,
-
-        # 卷积核
-        "conv_kernel_size": 3,
-        "kernel_l1_normalize": True,  # random init 推荐 True；svd init 推荐 False
-
-        # 决策延迟(ISI对齐)
+        "input_scaling": 0.1,
+        "leak_rate": 0.9,
         "decision_delay": 2,
-
-        # 训练设置
-        "train_mode": "ridge",  # 'ridge' or 'full'
-        "washout_len": 320,
-        "train_len": 1800,     #用于PAM4信道均衡或混沌序列预测等任务的训练样本数
-        "fsdd_train_ratio": 0.8,  # 专属于 FSDD 的训练集比例
-        "phase1_epochs": 50,     # full 用
-        "phase2_epochs": 0,     # ridge/full 都用
-        "learning_rate": 1e-3,   # readout lr(full)
-        "conv_lr": 5e-3,         # kernel lr
         "ridge_lambda": 1e-5,
         "ridge_standardize_states": True,
 
-        # masked 注入下的 mask 固定种子(保证搜索公平)
-        "mask_seed": 123,
-        "phase_seed": 456,
+        # 相位噪声 (关闭以做干净对比)
+        "laser_phase_noise_enable": False,
+        "input_energy_normalize": False,
 
-        # kernel 初始化配置(可在搜索里扫 slope)
+        # 卷积核基础设置
+        "conv_kernel_size": 5,
+        "kernel_constraint_mode": "free",
+        "pm_init_depth": 2.0,
+        "pm_global_scale": 1.0,          # PM 核的整体缩放, 固定为 1 (公平对比)
+        "kernel_l1_normalize": False,     # PM 贝塞尔核不用 L1 归一化; IQ svd 核也不用
+
+        # 训练设置 (固定)
+        "train_mode": "ridge",
+        "washout_len": 320,
+        "train_len": 1800,
+        "phase2_epochs": 100,             # 训练 epoch 数 (IQ 和 PM 共用)
+        "conv_lr": 5e-3,                 # IQ 模式: 卷积核学习率
+        "pm_conv_lr": 5e-3,              # PM 模式: 调制深度 m 学习率 (默认比 IQ 大 10x)
+
+        # kernel 初始化 (IQ 模式用; PM 模式 dedup 自动忽略)
         "kernel_init": {
-            "type": "random",  # 'random' | 'svd_toeplitz'
+            "type": "svd_toeplitz",
             "target_rho": 0.96,
-            "delay_slope": 3.0,
-            "random_phase_scale": 0.0,
-            "n_fft": 2048,
+            "delay_slope": 0.0,
         },
 
-        # ----------------------------------------------------------
-        # SNR 扫描开关(默认 False:因为计算量很大)
-        # 若设为 True:会在 search 完成并选出 best 后,用 best 参数扫 snr
-        # ----------------------------------------------------------
+        # RC 指标分析 (训练后自动计算 MC/有效秩)
+        "post_train_rc_analysis": True,
+        "rc_mc_train_len": 2000,
+        "rc_mc_test_len": 2000,
+        "rc_mc_max_delay": 15,
+        "rc_mc_ridge_lambda": 1e-4,
+
+        # debug 关闭以加速
+        "debug_save_neuron_complex_over_time": False,
+        "debug_save_neuron_power_over_time": False,
+        "debug_save_full_spectrum_over_time": False,
+        "debug_save_last_spectrum": False,
+
+        # ---- 以下参数本次固定/关闭, 切换任务时按需启用 ----
+
+        # SNR 扫描 (计算量大, 默认关闭)
         "do_snr_sweep": False,
-        # 你可自行指定扫描点(参考 iq_main_delay_loop_final.py)
-        "snr_sweep_values": list(np.arange(8, 33, 4)),
-        # 若想强制固定长度,可设置 snr_sweep_len=50000；否则按 snr_len_policy 自适应
-        # "snr_sweep_len": 50000,
+        # "snr_sweep_values": list(np.arange(8, 33, 4)),
     }
 
     # ---- 搜索开关与空间 ----
     do_search = True
     search_mode = "grid"  # 'grid' or 'random'
-    random_samples = 20   # random 时生效
 
-    # 你可以把以前所有脚本的搜索项都放进来(key 支持 a.b 写 kernel_init.delay_slope 这种嵌套)
+    # PAM4 IQ vs PM 对照: 仅扫描卷积核相关参数
+    # PM 模式: 贝塞尔核 h_k = J_k(m), 仅调制深度 m 可调
+    # IQ 模式: svd_toeplitz 核, delay_slope 控制非对称性
+    # dedup 自动处理: PM 忽略 kernel_init.*, IQ 忽略 pm_init_depth
+    #
+    # 改法: 把候选列表长度 >1 的 key 就是"在扫的", 长度=1 的就是"固定的"
     search_space: Dict[str, List[Any]] = {
-        # 典型 PM 搜索项
-        "N_virtual_neurons": [1],
-        "conv_kernel_size": [1],
-        "input_scaling": [0.5],
-        "decision_delay": [1],
-        "leak_rate": [0.25],
-        "ridge_lambda": [1e-2],
-        # 初始化类型也纳入扫描：对比 svd_toeplitz vs random 的效果
-        # 说明：
-        # - 当 type='random' 时，kernel_init.target_rho / delay_slope / n_fft 等字段会被忽略
-        # - random 初始化通常更“自由”但可能更不稳定；如遇发散可考虑把 base_p['kernel_l1_normalize']=True 或降低 conv_lr
+        # ── 核心对比参数 ──
+        "kernel_constraint_mode": ["free", "pm_bessel"],
+        "conv_kernel_size": [5, 7],
+
+        # ── PM 专用 (free 下 dedup 自动忽略) ──
+        "pm_init_depth": [0.5, 1.0, 2.0],
+
+        # ── IQ 专用 (pm_bessel 下 dedup 自动忽略) ──
         "kernel_init.type": ["svd_toeplitz"],
-        # 初始化不对称性 slope
-        "kernel_init.delay_slope": [0],
-        # 边界模式也可扫"circular", "linear"
-        "boundary_mode": ["linear"],
-        # 注入模式也可扫(注意:masked 需要 mask；pm_nonlinear 需要 rf_wave)
+        "kernel_init.delay_slope": [-3, -2, -1, 0, 1, 2, 3],
+
+        # ── 共用 RC 超参 (本次固定, 想扫时加值即可) ──
+        "input_scaling": [0.5],
+        "leak_rate": [0.75],
+        "decision_delay": [2],
+        "ridge_lambda": [1e-5],
+
+        # ── 其他可扫参数 (本次固定) ──
+        "N_virtual_neurons": [8],
         "injection_mode": ["pm_nonlinear"],
-        
-        "input_pm_mask_index": [5], #这个参数表示在相位调制掩膜模式下，掩膜调制深度
-        
-        # 激光线宽/相位噪声开关也纳入搜索空间（你提出的新需求）
+        "boundary_mode": ["linear"],
+        "kernel_init.target_rho": [0.96],
         "laser_phase_noise_enable": [False],
-        #一个虚假的参数，为了保持同一参数下不同random初始化卷积核的使用
-        "repeat_idx": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], 
+        "input_energy_normalize": [False],
     }
 
     # ---- 输出目录 ----
@@ -2075,8 +2060,8 @@ def main():
     all_losses: List[List[float]] = []
     labels: List[str] = []
 
-    # 把“本次 run 的 legend”压缩成一个简短字符串。
-    # 你提出的新需求：legend 只显示“本次真的在扫的参数”，也就是：
+    # 把"本次 run 的 legend"压缩成一个简短字符串。
+    # 你提出的新需求：legend 只显示"本次真的在扫的参数"，也就是：
     # - search_space 中候选列表长度 > 1 的 key
     # - 对于某些条件超参(例如 random 初始化下 kernel_init.delay_slope 不生效)，仍然可以在 legend 标成 ignored
     #
@@ -2104,10 +2089,12 @@ def main():
             "input_scaling": "scale",
             "leak_rate": "leak",
             "ridge_lambda": "lam",
+            "kernel_constraint_mode": "kcm",
             "kernel_init.type": "init",
             "kernel_init.target_rho": "rho",
             "kernel_init.delay_slope": "slope",
             "kernel_init.random_phase_scale": "phase",
+            "pm_init_depth": "pm_m",
             "laser_phase_noise_enable": "pn",
             "laser_linewidth_hz": "lw",
             "laser_phase_noise_dt": "dtpn",
@@ -2117,7 +2104,7 @@ def main():
 
     def _build_loss_legend(p_run: Dict[str, Any], cfg_overrides: Dict[str, Any], varying_keys: List[str]) -> str:
         """
-        只把“变化的 key”写进 legend:
+        只把"变化的 key"写进 legend:
         - varying_keys 由 search_space 自动推断(len(vals)>1)
         - value 优先用 cfg_overrides(本次 run 的覆盖项)，其次用 p_run(完整参数)
         - 对 random 初始化下无效的 kernel_init.* 显示为 ignored(避免你误以为它在起作用)
@@ -2125,7 +2112,8 @@ def main():
         if len(varying_keys) == 0:
             return "single"
 
-        # 当前初始化类型(用于条件判断)
+        # 当前初始化类型 / 约束模式 (用于条件判断)
+        kcm = str(p_run.get("kernel_constraint_mode", "free")).lower()
         kcfg = p_run.get("kernel_init", {}) if isinstance(p_run.get("kernel_init", {}), dict) else {}
         ktype = str(kcfg.get("type", "random")).lower()
 
@@ -2133,6 +2121,10 @@ def main():
         for k in varying_keys:
             name = _short_key_name(k)
 
+            # PM 约束模式下 kernel_init.* 均无效
+            if kcm == "pm_bessel" and k.startswith("kernel_init."):
+                parts.append(f"{name}=ignored")
+                continue
             # 条件超参处理：random 初始化下，kernel_init.*(除 type 外)无效
             if k.startswith("kernel_init.") and k != "kernel_init.type" and ktype == "random":
                 parts.append(f"{name}=ignored")
@@ -2140,7 +2132,7 @@ def main():
 
             v = cfg_overrides.get(k, None)
             if v is None:
-                # overrides 里没有就用 p_run 的最终值(例如你以后做“随机搜索但只在部分 run 覆盖”的情况)
+                # overrides 里没有就用 p_run 的最终值(例如你以后做"随机搜索但只在部分 run 覆盖"的情况)
                 try:
                     v = get_nested(p_run, k)
                 except Exception:
@@ -2165,33 +2157,48 @@ def main():
         else:
             raise ValueError(f"Unknown search_mode: {search_mode}")
 
-        # 自动识别“本次真的在扫的参数”：只取候选列表长度 > 1 的 key
+        # 自动识别"本次真的在扫的参数"：只取候选列表长度 > 1 的 key
         # 说明：这完全符合你描述的习惯——长度为 1 的就视为固定参数，不进入 legend。
         varying_keys: List[str] = [k for k, vals in search_space.items() if isinstance(vals, list) and len(vals) > 1]
 
         # ----------------------------------------------------------
-        # 自动化“条件超参”去重：
+        # 自动化"条件超参"去重：
         # 你现在的 search_space 里会同时扫：
         #   - kernel_init.type = ['svd_toeplitz','random']
         #   - kernel_init.delay_slope = [0..3]
         # 但对 random 初始化来说，delay_slope(以及其它 kernel_init 子参数)都不会生效，
-        # 如果直接做笛卡尔积会产生很多“重复且无意义”的 random 组合。
+        # 如果直接做笛卡尔积会产生很多"重复且无意义"的 random 组合。
         #
         # 这里的策略是：
         # - 若 kernel_init.type == 'random'：丢弃 cfg 中除 kernel_init.type 之外的所有 kernel_init.* keys
-        # - 然后按“归一化后的 cfg”做去重(保留首次出现的顺序)
+        # - 然后按"归一化后的 cfg"做去重(保留首次出现的顺序)
         #
-        # 结果：你会得到 “7次 svd(slope) + 1次 random” 这种最符合物理含义的对比，
+        # 结果：你会得到 "7次 svd(slope) + 1次 random" 这种最符合物理含义的对比，
         # 并且仍然在同一个 session 里画 loss_curves_all.png 方便比较。
         # ----------------------------------------------------------
         def _normalize_cfg_for_dedup(cfg: Dict[str, Any]) -> Dict[str, Any]:
             out = dict(cfg)
+            kcm = str(out.get("kernel_constraint_mode", "free")).lower()
+
+            if kcm == "pm_bessel":
+                # PM 模式: kernel_init.* 和 IQ 专用参数均无效
+                for kk in list(out.keys()):
+                    if kk.startswith("kernel_init."):
+                        out.pop(kk, None)
+            else:
+                # free (IQ) 模式: PM 专用参数无效
+                for kk in list(out.keys()):
+                    if kk.startswith("pm_"):
+                        out.pop(kk, None)
+
+            # random 初始化下, kernel_init.* (除 type 外) 无效
             ktype = str(out.get("kernel_init.type", "")).lower()
             if ktype == "random":
                 for kk in list(out.keys()):
                     if kk.startswith("kernel_init.") and kk != "kernel_init.type":
                         out.pop(kk, None)
-            # 相位噪声关闭时，其它相位噪声参数视为无效，避免产生重复且无意义的组合
+
+            # 相位噪声关闭时，其它相位噪声参数视为无效
             pn = out.get("laser_phase_noise_enable", None)
             if pn is False:
                 for kk in ["laser_linewidth_hz", "laser_phase_noise_dt", "laser_phase_noise_mode"]:
@@ -2213,18 +2220,23 @@ def main():
         save_json(session_dir / "planned_runs.json", {"count": len(configs), "mode": search_mode})
 
         for i, cfg in enumerate(configs):
-            # 每个 run 的随机种子策略(避免“谁先跑谁差”的顺序效应)
+            # 每个 run 的随机种子策略(避免"谁先跑谁差"的顺序效应)
             run_seed = base_seed if seed_policy == "same" else (base_seed + i)
             set_global_seed(int(run_seed))
             p_run = copy.deepcopy(base_p)
             for k, v in cfg.items():
                 set_nested(p_run, k, v)
 
-            # 对 random 初始化：把 kernel_init 子参数清理掉，只保留 type，避免 params.json 里出现“看似生效但其实无用”的字段
+            # 对 random 初始化：把 kernel_init 子参数清理掉，只保留 type
+            # 对 pm_bessel 约束：kernel_init 完全不生效，清为空
             try:
-                ktype = str(p_run.get("kernel_init", {}).get("type", "")).lower() if isinstance(p_run.get("kernel_init", {}), dict) else ""
-                if ktype == "random":
-                    p_run["kernel_init"] = {"type": "random"}
+                kcm = str(p_run.get("kernel_constraint_mode", "free")).lower()
+                if kcm == "pm_bessel":
+                    p_run["kernel_init"] = {}
+                else:
+                    ktype = str(p_run.get("kernel_init", {}).get("type", "")).lower() if isinstance(p_run.get("kernel_init", {}), dict) else ""
+                    if ktype == "random":
+                        p_run["kernel_init"] = {"type": "random"}
             except Exception:
                 pass
 
@@ -2254,7 +2266,7 @@ def main():
         plot_loss_curves_all(all_losses, labels, session_dir / "loss_curves_all.png")
 
     # ==========================================================
-    # 结果汇总:JSON + CSV(你要的“结果汇总表”)
+    # 结果汇总:JSON + CSV(你要的"结果汇总表")
     # - all_metrics.json:完整结构化记录
     # - results_summary.csv:每个 run 一行,便于 Excel/Origin 直接筛选排序
     # ==========================================================
@@ -2274,10 +2286,12 @@ def main():
         "decision_delay",
         "leak_rate",
         "ridge_lambda",
+        "kernel_constraint_mode",
         "kernel_init.type",
         "kernel_init.target_rho",
         "kernel_init.delay_slope",
         "kernel_init.random_phase_scale",
+        "pm_init_depth",
         "ser",
         "nmse_var",
         "final_loss",
@@ -2299,7 +2313,7 @@ def main():
         run_dir = Path(str(m.get("run_dir")))
         row["run_dir"] = str(run_dir)
 
-        # params(以 params.json 为准,保证写入的是“实际运行参数”,而不是 base_p)
+        # params(以 params.json 为准,保证写入的是"实际运行参数",而不是 base_p)
         params_path = run_dir / "params.json"
         if params_path.exists():
             import json as _json
@@ -2339,7 +2353,7 @@ def main():
     write_csv(session_dir / "results_summary.csv", summary_rows, fieldnames=preferred_cols)
 
 # ==========================================================
-    # 给一个“最优”摘要并绘制超参散点图
+    # 给一个"最优"摘要并绘制超参散点图
     # ==========================================================
     task_name = str(base_p.get("task", "pam4")).lower()
     best = None
@@ -2389,7 +2403,7 @@ def main():
 
     # ==========================================================
     # 额外可视化：指标(SER/NMSE)随超参变化（1D/2D/3D）
-    # - 只使用“本次真的在扫的参数”(varying_keys)
+    # - 只使用"本次真的在扫的参数"(varying_keys)
     # - 并标记最优点，便于你快速定位最佳超参组合
     # ==========================================================
     try:
@@ -2421,7 +2435,7 @@ def main():
     # 通常应当在超参调到 best 后再执行(否则会非常耗时)
     # ==========================================================
     if bool(base_p.get("do_snr_sweep", False)):
-        # 优先用 best run 的 params.json(确保扫的是“真实最优那次”的参数)
+        # 优先用 best run 的 params.json(确保扫的是"真实最优那次"的参数)
         best_params = None
         if isinstance(best, dict) and best.get("run_dir"):
             best_run_dir = Path(str(best["run_dir"]))

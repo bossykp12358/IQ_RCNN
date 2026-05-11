@@ -24,7 +24,21 @@ class UnifiedRCNN(nn.Module):
         self.injection_mode = str(self.p.get("injection_mode", "center")).lower()
         self.boundary_mode = str(self.p.get("boundary_mode", "circular")).lower()
 
+        # 卷积核约束模式: "free"(IQ, 默认) | "pm_bessel"(纯 PM， 贝塞尔系数)
+        self.kernel_constraint_mode = str(self.p.get("kernel_constraint_mode", "free")).lower()
+
         self.conv_kernel = nn.Parameter(torch.zeros(self.conv_size, dtype=torch.complex64))
+
+        # PM 模式: 仅调制深度 m 为可训练参数 (控制卷积核形状)
+        if self.kernel_constraint_mode == "pm_bessel":
+            pm_init_depth = float(self.p.get("pm_init_depth", 3.0))
+            self.pm_modulation_depth = nn.Parameter(torch.tensor(pm_init_depth, dtype=torch.float32))
+            # scale 作为固定超参, 不参与训练
+            self.pm_global_scale = float(self.p.get("pm_global_scale", 1.0))
+        else:
+            self.pm_modulation_depth = None
+            self.pm_global_scale = 1.0
+
         self._init_conv_kernel()
 
         self.register_buffer("G0_const", torch.tensor(1.0, dtype=torch.float32))
@@ -58,6 +72,13 @@ class UnifiedRCNN(nn.Module):
         self.input_pm_mask_index = float(self.p.get("input_pm_mask_index", 3.0))
 
     def _init_conv_kernel(self) -> None:
+        if self.kernel_constraint_mode == "pm_bessel":
+            # PM 模式: kernel 由 _get_pm_bessel_kernel() 动态计算, 这里只做初始化占位
+            with torch.no_grad():
+                h = self._get_pm_bessel_kernel()
+                self.conv_kernel.data = h.to(torch.complex64)
+            return
+
         kcfg = self.p.get("kernel_init", {}) if isinstance(self.p.get("kernel_init", {}), dict) else {}
         kind = str(kcfg.get("type", "random")).lower()
 
@@ -81,6 +102,60 @@ class UnifiedRCNN(nn.Module):
             init_real += 0.5 * torch.randn(self.conv_size)
             init_imag = 0.25 * torch.randn(self.conv_size)
             self.conv_kernel.data = torch.complex(init_real, init_imag).to(torch.complex64)
+
+    @staticmethod
+    def _bessel_jn(n_max: int, x: torch.Tensor) -> torch.Tensor:
+        """
+        可微分的整数阶第一类贝塞尔函数 J_0(x) 到 J_{n_max}(x).
+
+        基于积分表示: J_n(x) = (1/pi) * int_0^pi cos(n*tau - x*sin(tau)) d_tau
+        使用 trapezoidal 数值积分, 完全可微, 精度 ~1e-8.
+        """
+        n_int = 1200
+        tau = torch.linspace(0.0, np.pi, n_int, device=x.device, dtype=torch.float64)
+        dt = tau[1] - tau[0]
+
+        x64 = x.to(dtype=torch.float64).clamp(min=0.0)
+        jn = torch.zeros(n_max + 1, device=x.device, dtype=torch.float64)
+
+        sin_tau = torch.sin(tau)
+        for n in range(n_max + 1):
+            integrand = torch.cos(float(n) * tau - x64 * sin_tau)
+            jn[n] = (0.5 * (integrand[:-1] + integrand[1:]) * dt).sum() / np.pi
+
+        # 处理 x ≈ 0 的退化: J_0(0) = 1, J_n(0) = 0
+        tiny = (x64 < 1e-10).to(torch.float64)
+        jn[0] = jn[0] * (1.0 - tiny) + tiny * 1.0
+        if n_max >= 1:
+            jn[1:] = jn[1:] * (1.0 - tiny)
+
+        return jn.to(torch.float32)
+
+    def _get_pm_bessel_kernel(self) -> torch.Tensor:
+        """
+        计算纯 PM 约束下的卷积核: h_k = pm_global_scale * J_{|k|}(m), J_{-n} = (-1)^n J_n.
+
+        仅有 1 个可训练参数: pm_modulation_depth (调制深度 m), 控制卷积核形状.
+        pm_global_scale 为固定超参, 不参与训练.
+
+        物理对应: E_out = E_in * e^{i*m*sin(omega_m*t)} = E_in * sum_k J_k(m) e^{i*k*omega_m*t}
+        """
+        m = self.pm_modulation_depth.clamp(min=0.01, max=25.0)
+        half = self.conv_size // 2
+        n_max = half
+        jn = self._bessel_jn(n_max, m)  # [n_max+1]: J_0 ... J_{n_max}
+        scale = self.pm_global_scale
+
+        kernel = torch.zeros(self.conv_size, dtype=torch.complex64, device=m.device)
+        for i in range(self.conv_size):
+            k = i - half          # 物理阶数: -half ... +half
+            n = abs(k)
+            Jn = jn[n]            # J_{|k|}(m)
+            if k < 0 and n % 2 == 1:
+                Jn = -Jn          # J_{-n} = (-1)^n J_n
+            kernel[i] = scale * Jn.to(torch.complex64)
+
+        return kernel
 
     @staticmethod
     def _svd_toeplitz_init(N_sys: int, K: int, target_rho: float, delay_slope: float, random_phase_scale: float, n_fft: int) -> torch.Tensor:
@@ -132,6 +207,8 @@ class UnifiedRCNN(nn.Module):
         return out
 
     def get_conv_kernel(self) -> torch.Tensor:
+        if self.kernel_constraint_mode == "pm_bessel":
+            return self._get_pm_bessel_kernel()
         return self.conv_kernel
 
     def _inject_input(self, current_window: torch.Tensor, debug_ctx: Optional[dict]):
@@ -198,9 +275,12 @@ class UnifiedRCNN(nn.Module):
         B, num_total, W = u_windows_all.shape
 
         conv_kernel = self.get_conv_kernel()
-        kcfg = self.p.get("kernel_init", {}) if isinstance(self.p.get("kernel_init", {}), dict) else {}
-        kind = str(kcfg.get("type", "random")).lower()
-        do_l1 = bool(self.p.get("kernel_l1_normalize", kind not in ("svd", "svd_toeplitz", "toeplitz_svd")))
+        if self.kernel_constraint_mode == "pm_bessel":
+            do_l1 = bool(self.p.get("kernel_l1_normalize", False))
+        else:
+            kcfg = self.p.get("kernel_init", {}) if isinstance(self.p.get("kernel_init", {}), dict) else {}
+            kind = str(kcfg.get("type", "random")).lower()
+            do_l1 = bool(self.p.get("kernel_l1_normalize", kind not in ("svd", "svd_toeplitz", "toeplitz_svd")))
         if do_l1:
             safe_den = torch.sum(torch.abs(conv_kernel)).clamp(min=1.0)
             conv_eff = conv_kernel / safe_den
